@@ -1,0 +1,61 @@
+.page {
+  min-height: calc(100dvh - var(--mini-player-h) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+  gap: 0.45rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.topControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.ctrlBtn {
+  min-height: 38px;
+  padding: 0 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--surface-alt);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.boardSlot {
+  position: relative;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(var(--mini-player-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--accent);
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  z-index: 45;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}

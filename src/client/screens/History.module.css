@@ -1,0 +1,59 @@
+.page {
+  min-height: calc(100dvh - var(--mini-player-h) - env(safe-area-inset-bottom, 0px));
+  padding: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.backBtn {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 0.6rem;
+  border: 1px solid var(--surface-alt);
+  background: var(--surface);
+  padding: 0 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--surface-alt);
+  background: var(--surface);
+  text-align: left;
+  min-height: 54px;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.empty {
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 2rem;
+}

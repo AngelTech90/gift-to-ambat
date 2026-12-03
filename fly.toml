@@ -1,0 +1,19 @@
+app = "gift-to-ambat"
+primary_region = "ewr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+
+[[mounts]]
+  source = "app_storage"
+  destination = "/data"
+
+[env]
+  NODE_ENV = "production"
+  CHESS_DB_PATH = "/data/chess.db"

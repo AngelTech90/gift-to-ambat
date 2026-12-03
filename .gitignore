@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+turbo.lock.render-bundle.js
+.render-driver.py
+.render-build
+dist
+data/*.db

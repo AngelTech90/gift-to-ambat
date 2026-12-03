@@ -1,0 +1,69 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.65);
+  z-index: 30;
+  padding: 1rem;
+  animation: fadeIn 220ms ease-out;
+}
+
+.card {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  animation: slideUp 260ms ease-out;
+}
+
+.heading {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.sub {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 0.6rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(15, 23, 42, 0.45);
+  font-weight: 700;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

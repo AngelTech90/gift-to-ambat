@@ -1,0 +1,63 @@
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border-radius: 0.75rem;
+  border: 2px solid transparent;
+  min-height: 52px;
+}
+
+.active {
+  border-color: var(--hud-team, var(--accent));
+}
+
+.mirrored {
+  transform: rotate(180deg);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.turnDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hud-team, var(--accent));
+  flex-shrink: 0;
+}
+
+.captured {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.capImg {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}

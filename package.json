@@ -1,0 +1,28 @@
+{
+  "name": "nintendo-chess",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot run src/server/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "assets": "bun run scripts/gen-placeholders.ts && bun run scripts/build-manifest.ts && bun run scripts/copy-engine.ts",
+    "build:client": "bun run scripts/build-client.ts",
+    "build:server": "bun build src/server/index.ts --compile --outfile ./dist/nintendo-chess",
+    "build": "bun run assets && bun run build:client && bun run build:server",
+    "start": "./dist/nintendo-chess"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

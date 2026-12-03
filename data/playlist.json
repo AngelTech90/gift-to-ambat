@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "mario-ground-theme",
+      "franchise": "mario",
+      "title": "Ground Theme (Super Mario Bros.)",
+      "composer": "Koji Kondo",
+      "youtubeId": "NTa6Xbzfq1U",
+      "sort": 1
+    },
+    {
+      "id": "mario-gusty-garden",
+      "franchise": "mario",
+      "title": "Gusty Garden Galaxy",
+      "composer": "Mahito Yokota",
+      "youtubeId": "QWhhMxrX-Qw",
+      "sort": 2
+    },
+    {
+      "id": "zelda-overworld",
+      "franchise": "zelda",
+      "title": "Hyrule Field / Main Theme",
+      "composer": "Koji Kondo",
+      "youtubeId": "cGufy1PAeTU",
+      "sort": 3
+    },
+    {
+      "id": "zelda-lost-woods",
+      "franchise": "zelda",
+      "title": "Lost Woods (Saria's Song)",
+      "composer": "Koji Kondo",
+      "youtubeId": "-uInmFU6JkU",
+      "sort": 4
+    },
+    {
+      "id": "kirby-green-greens",
+      "franchise": "kirby",
+      "title": "Green Greens",
+      "composer": "Jun Ishikawa",
+      "youtubeId": "OCH6nQYflwY",
+      "sort": 5
+    },
+    {
+      "id": "kirby-gourmet-race",
+      "franchise": "kirby",
+      "title": "Gourmet Race",
+      "composer": "Jun Ishikawa",
+      "youtubeId": "FAByWyvuu7s",
+      "sort": 6
+    },
+    {
+      "id": "sonic-green-hill",
+      "franchise": "sonic",
+      "title": "Green Hill Zone",
+      "composer": "Masato Nakamura",
+      "youtubeId": "G-i8HYi1QH0",
+      "sort": 7
+    },
+    {
+      "id": "pacman-theme",
+      "franchise": "pacman",
+      "title": "Pac-Man Theme",
+      "composer": "Toshio Kai",
+      "youtubeId": "BxYzj4W2f2k",
+      "sort": 8
+    },
+    {
+      "id": "minecraft-sweden",
+      "franchise": "minecraft",
+      "title": "Sweden",
+      "composer": "C418",
+      "youtubeId": "_3ngiSxVCug",
+      "sort": 9
+    },
+    {
+      "id": "dk-aquatic-ambience",
+      "franchise": "other",
+      "title": "Aquatic Ambience (Donkey Kong Country)",
+      "composer": "David Wise",
+      "youtubeId": "CKAc3nYEatw",
+      "sort": 10
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+public/dist
+public/assets/sprites
+public/engine
+.git
+.env
+*.db
+*.db-shm
+*.db-wal
+data/*.db*
+.DS_Store

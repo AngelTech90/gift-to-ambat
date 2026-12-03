@@ -1,0 +1,257 @@
+{
+  "mario": {
+    "k": {
+      "sheet": "SMM Mario.png",
+      "x": 3,
+      "y": 100,
+      "w": 30,
+      "h": 30,
+      "bg": [
+        "#93bbec"
+      ]
+    },
+    "q": {
+      "sheet": "SMW Peach.png",
+      "x": 278,
+      "y": 73,
+      "w": 25,
+      "h": 31,
+      "bg": [
+        "#4080c8"
+      ]
+    },
+    "b": {
+      "sheet": "SMW Toad.png",
+      "x": 22,
+      "y": 2016,
+      "w": 30,
+      "h": 28,
+      "bg": [
+        "#3c6cc8"
+      ]
+    },
+    "n": {
+      "sheet": "SMW Yoshi.png",
+      "x": 172,
+      "y": 68,
+      "w": 28,
+      "h": 32,
+      "bg": [
+        "#40a0c8"
+      ]
+    },
+    "p": {
+      "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png",
+      "x": 11,
+      "y": 17,
+      "w": 16,
+      "h": 18,
+      "bg": [
+        "#009e00",
+        "#00c0c0"
+      ]
+    },
+    "r": {
+      "sheet": "SMB3 Enemies 25685.png",
+      "x": 402,
+      "y": 676,
+      "w": 32,
+      "h": 34,
+      "bg": [
+        "#a058c0"
+      ]
+    }
+  },
+  "zelda": {
+    "q": {
+      "sheet": "ALttP Zelda Maidens.png",
+      "x": 10,
+      "y": 72,
+      "w": 20,
+      "h": 24,
+      "bg": [
+        "#e800e8"
+      ]
+    }
+  },
+  "kirby": {
+    "k": {
+      "sheet": "KSS Kirby.png",
+      "x": 116,
+      "y": 24,
+      "w": 38,
+      "h": 36,
+      "bg": [
+        "#8080e8"
+      ]
+    },
+    "q": {
+      "sheet": "KA Meta Knight.png",
+      "x": 130,
+      "y": 92,
+      "w": 26,
+      "h": 26,
+      "bg": [
+        "#00c0c0"
+      ]
+    },
+    "r": {
+      "sheet": "KA King Dedede.png",
+      "x": 58,
+      "y": 438,
+      "w": 38,
+      "h": 38,
+      "bg": [
+        "#8080b0"
+      ]
+    },
+    "p": {
+      "sheet": "KA Enemies.png",
+      "x": 290,
+      "y": 30,
+      "w": 24,
+      "h": 26,
+      "bg": [
+        "#5878c8"
+      ]
+    }
+  },
+  "sonic": {
+    "k": {
+      "sheet": "Sonic 3 54410.png",
+      "x": 25,
+      "y": 248,
+      "w": 32,
+      "h": 40,
+      "bg": [
+        "#006000"
+      ]
+    },
+    "r": {
+      "sheet": "SNK Knuckles.png",
+      "x": 33,
+      "y": 292,
+      "w": 36,
+      "h": 36,
+      "bg": [
+        "#008080"
+      ]
+    },
+    "b": {
+      "sheet": "SNK Tails.png",
+      "x": 8,
+      "y": 662,
+      "w": 38,
+      "h": 32,
+      "bg": [
+        "#008000"
+      ]
+    }
+  },
+  "pacman": {
+    "k": {
+      "sheet": "Pac-Man NES.png",
+      "x": 506,
+      "y": 98,
+      "w": 34,
+      "h": 28,
+      "bg": [
+        "#404040"
+      ]
+    },
+    "r": {
+      "sheet": "Pac-Man NES.png",
+      "x": 506,
+      "y": 160,
+      "w": 34,
+      "h": 28,
+      "bg": [
+        "#404040"
+      ]
+    },
+    "b": {
+      "sheet": "Pac-Man NES.png",
+      "x": 506,
+      "y": 190,
+      "w": 34,
+      "h": 28,
+      "bg": [
+        "#404040"
+      ]
+    },
+    "n": {
+      "sheet": "Pac-Man NES.png",
+      "x": 506,
+      "y": 218,
+      "w": 34,
+      "h": 26,
+      "bg": [
+        "#404040"
+      ]
+    },
+    "p": {
+      "sheet": "Pac-Man NES.png",
+      "x": 504,
+      "y": 130,
+      "w": 20,
+      "h": 26,
+      "bg": [
+        "#404040"
+      ]
+    }
+  },
+  "donkeykong": {
+    "k": {
+      "sheet": "DKC GBA Donkey Kong.png",
+      "x": 2,
+      "y": 0,
+      "w": 38,
+      "h": 40,
+      "bg": [
+        "#58c8e8"
+      ]
+    },
+    "b": {
+      "sheet": "DKC GBA Diddy Kong.png",
+      "x": 3,
+      "y": 2,
+      "w": 36,
+      "h": 40,
+      "bg": [
+        "#008080"
+      ]
+    },
+    "r": {
+      "sheet": "DKC GBA Cranky Cabin.png",
+      "x": 50,
+      "y": 30,
+      "w": 30,
+      "h": 36,
+      "bg": [
+        "#787878"
+      ]
+    },
+    "p": {
+      "sheet": "DKC GBA Kritter.png",
+      "x": 0,
+      "y": 143,
+      "w": 40,
+      "h": 40,
+      "bg": [
+        "#787878"
+      ]
+    }
+  },
+  "minecraft": {
+    "k": {
+      "sheet": "OGA Steve.png",
+      "x": 19,
+      "y": 0,
+      "w": 11,
+      "h": 64,
+      "bg": [
+        "#ffffff"
+      ]
+    }
+  }
+}

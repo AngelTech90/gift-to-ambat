@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "generatedAt": 1796288086533,
+  "sprites": {
+    "mario": {
+      "k": {
+        "file": "/assets/sprites/mario/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/mario/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/mario/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/mario/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/mario/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/mario/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "zelda": {
+      "k": {
+        "file": "/assets/sprites/zelda/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/zelda/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/zelda/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/zelda/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/zelda/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/zelda/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "kirby": {
+      "k": {
+        "file": "/assets/sprites/kirby/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/kirby/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/kirby/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/kirby/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/kirby/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/kirby/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "sonic": {
+      "k": {
+        "file": "/assets/sprites/sonic/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/sonic/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/sonic/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/sonic/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/sonic/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/sonic/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "pacman": {
+      "k": {
+        "file": "/assets/sprites/pacman/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/pacman/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/pacman/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/pacman/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/pacman/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/pacman/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "minecraft": {
+      "k": {
+        "file": "/assets/sprites/minecraft/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/minecraft/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/minecraft/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/minecraft/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/minecraft/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/minecraft/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    },
+    "donkeykong": {
+      "k": {
+        "file": "/assets/sprites/donkeykong/k.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "q": {
+        "file": "/assets/sprites/donkeykong/q.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "r": {
+        "file": "/assets/sprites/donkeykong/r.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "b": {
+        "file": "/assets/sprites/donkeykong/b.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "n": {
+        "file": "/assets/sprites/donkeykong/n.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      },
+      "p": {
+        "file": "/assets/sprites/donkeykong/p.png",
+        "w": 256,
+        "h": 256,
+        "anchorY": 0.9
+      }
+    }
+  }
+}
