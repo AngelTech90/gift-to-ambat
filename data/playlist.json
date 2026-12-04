@@ -15,9 +15,9 @@
       "franchise": "mario",
       "title": "Gusty Garden Galaxy",
       "composer": "Mahito Yokota",
-      "youtubeId": "QWhhMxrX-Qw",
+      "youtubeId": "1bvDHAUv2ak",
       "sort": 2,
-      "audioFile": null
+      "audioFile": "/assets/music/1bvDHAUv2ak.mp3"
     },
     {
       "id": "zelda-overworld",
@@ -33,27 +33,27 @@
       "franchise": "zelda",
       "title": "Lost Woods (Saria's Song)",
       "composer": "Koji Kondo",
-      "youtubeId": "-uInmFU6JkU",
+      "youtubeId": "fER8zIAhRD0",
       "sort": 4,
-      "audioFile": null
+      "audioFile": "/assets/music/fER8zIAhRD0.mp3"
     },
     {
       "id": "kirby-green-greens",
       "franchise": "kirby",
       "title": "Green Greens",
       "composer": "Jun Ishikawa",
-      "youtubeId": "OCH6nQYflwY",
+      "youtubeId": "IRFom8SvKXI",
       "sort": 5,
-      "audioFile": null
+      "audioFile": "/assets/music/IRFom8SvKXI.mp3"
     },
     {
       "id": "kirby-gourmet-race",
       "franchise": "kirby",
       "title": "Gourmet Race",
       "composer": "Jun Ishikawa",
-      "youtubeId": "FAByWyvuu7s",
+      "youtubeId": "Se1uh3PS78Y",
       "sort": 6,
-      "audioFile": null
+      "audioFile": "/assets/music/Se1uh3PS78Y.mp3"
     },
     {
       "id": "sonic-green-hill",
@@ -69,27 +69,135 @@
       "franchise": "pacman",
       "title": "Pac-Man Theme",
       "composer": "Toshio Kai",
-      "youtubeId": "BxYzj4W2f2k",
+      "youtubeId": "qtZ0hl-unM4",
       "sort": 8,
-      "audioFile": null
+      "audioFile": "/assets/music/qtZ0hl-unM4.mp3"
     },
     {
       "id": "minecraft-sweden",
       "franchise": "minecraft",
       "title": "Sweden",
       "composer": "C418",
-      "youtubeId": "_3ngiSxVCug",
+      "youtubeId": "aBkTkxKDduc",
       "sort": 9,
-      "audioFile": null
+      "audioFile": "/assets/music/aBkTkxKDduc.mp3"
     },
     {
       "id": "dk-aquatic-ambience",
-      "franchise": "other",
+      "franchise": "donkeykong",
       "title": "Aquatic Ambience (Donkey Kong Country)",
       "composer": "David Wise",
-      "youtubeId": "CKAc3nYEatw",
+      "youtubeId": "-5rAjOjTGtc",
       "sort": 10,
-      "audioFile": null
+      "audioFile": "/assets/music/-5rAjOjTGtc.mp3"
+    },
+    {
+      "id": "dire-dire-docks",
+      "franchise": "mario",
+      "title": "Dire Dire Docks",
+      "composer": "Koji Kondo",
+      "youtubeId": "Zqa2mgjbOIM",
+      "audioFile": "/assets/music/Zqa2mgjbOIM.mp3",
+      "sort": 11
+    },
+    {
+      "id": "bob-omb-battlefield",
+      "franchise": "mario",
+      "title": "Bob-omb Battlefield",
+      "composer": "Koji Kondo",
+      "youtubeId": "bmP3UHXYi28",
+      "audioFile": "/assets/music/bmP3UHXYi28.mp3",
+      "sort": 12
+    },
+    {
+      "id": "great-fairy-fountain",
+      "franchise": "zelda",
+      "title": "Great Fairy Fountain",
+      "composer": "Koji Kondo",
+      "youtubeId": "gNX2iHlGuQg",
+      "audioFile": "/assets/music/gNX2iHlGuQg.mp3",
+      "sort": 13
+    },
+    {
+      "id": "kakariko-village",
+      "franchise": "zelda",
+      "title": "Kakariko Village",
+      "composer": "Koji Kondo",
+      "youtubeId": "gMnZite_lB0",
+      "audioFile": "/assets/music/gMnZite_lB0.mp3",
+      "sort": 14
+    },
+    {
+      "id": "meta-knight-s-revenge",
+      "franchise": "kirby",
+      "title": "Meta Knight's Revenge",
+      "composer": "Jun Ishikawa",
+      "youtubeId": "ULOmgAg7pAE",
+      "audioFile": "/assets/music/ULOmgAg7pAE.mp3",
+      "sort": 15
+    },
+    {
+      "id": "dedede-s-royal-payback",
+      "franchise": "kirby",
+      "title": "Dedede's Royal Payback",
+      "composer": "Hirokazu Ando",
+      "youtubeId": "3wHBOvkxtus",
+      "audioFile": "/assets/music/3wHBOvkxtus.mp3",
+      "sort": 16
+    },
+    {
+      "id": "chemical-plant-zone",
+      "franchise": "sonic",
+      "title": "Chemical Plant Zone",
+      "composer": "Masato Nakamura",
+      "youtubeId": "-LYB7iLZNWE",
+      "audioFile": "/assets/music/-LYB7iLZNWE.mp3",
+      "sort": 17
+    },
+    {
+      "id": "city-escape",
+      "franchise": "sonic",
+      "title": "City Escape",
+      "composer": "Tomoya Ohtani",
+      "youtubeId": "5WcyVvWZJU4",
+      "audioFile": "/assets/music/5WcyVvWZJU4.mp3",
+      "sort": 18
+    },
+    {
+      "id": "wet-hands",
+      "franchise": "minecraft",
+      "title": "Wet Hands",
+      "composer": "C418",
+      "youtubeId": "lq1vZxM-Iic",
+      "audioFile": "/assets/music/lq1vZxM-Iic.mp3",
+      "sort": 19
+    },
+    {
+      "id": "mice-on-venus",
+      "franchise": "minecraft",
+      "title": "Mice on Venus",
+      "composer": "C418",
+      "youtubeId": "KdOD0fZs_XU",
+      "audioFile": "/assets/music/KdOD0fZs_XU.mp3",
+      "sort": 20
+    },
+    {
+      "id": "island-swing",
+      "franchise": "donkeykong",
+      "title": "Island Swing",
+      "composer": "David Wise",
+      "youtubeId": "eAm9fk39c50",
+      "audioFile": "/assets/music/eAm9fk39c50.mp3",
+      "sort": 21
+    },
+    {
+      "id": "stickerbush-symphony",
+      "franchise": "donkeykong",
+      "title": "Stickerbush Symphony",
+      "composer": "David Wise",
+      "youtubeId": "lndBgOrTWxo",
+      "audioFile": "/assets/music/lndBgOrTWxo.mp3",
+      "sort": 22
     }
   ]
 }
