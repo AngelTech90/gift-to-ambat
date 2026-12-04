@@ -17,6 +17,7 @@ const STRIPS: AnimSets = {
   },
   kirby: {
     k: { idle: { file: '/assets/anim/kirby.k.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 6, loop: true } },
+    n: { idle: { file: '/assets/anim/kirby.n.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 3, loop: true } },
     r: { idle: { file: '/assets/anim/kirby.r.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true } },
     p: { idle: { file: '/assets/anim/kirby.p.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true } },
   },
@@ -37,6 +38,7 @@ const STRIPS: AnimSets = {
   },
   sonic: {
     k: { idle: { file: '/assets/anim/sonic.k.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 6, loop: true } },
+    q: { idle: { file: '/assets/anim/sonic.q.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 4, loop: true } },
     r: { idle: { file: '/assets/anim/sonic.r.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 4, loop: true } },
     b: { idle: { file: '/assets/anim/sonic.b.idle.png', frames: 5, frameW: 256, frameH: 256, fps: 10, loop: true } },
   },
