@@ -62,6 +62,10 @@ def main() -> int:
             print(f'rect outside sheet: {(x, y, w, h)}', file=sys.stderr)
             return 4
         arr = np.array(sheet.crop((x, y, x + w, y + h))).copy()
+        if spec.get('flipX'):
+            # Mirror before background knockout: flood fill runs from the
+            # (still rectangle) borders, so it works identically either way.
+            arr = arr[:, ::-1]
         if spec.get('key'):
             # Global chroma-key: clear every pixel close to a bg colour, not
             # just border-connected ones. For hollow sprites where the
