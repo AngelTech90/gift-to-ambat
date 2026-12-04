@@ -277,6 +277,56 @@
       "bg": [
         "#ffffff"
       ]
+    },
+    "q": {
+      "sheet": "minecraft-wiki/alex.png",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#ff00ff"
+      ]
+    },
+    "r": {
+      "sheet": "minecraft-wiki/iron-golem.png",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#ff00ff"
+      ]
+    },
+    "b": {
+      "sheet": "minecraft-wiki/villager.png",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#ff00ff"
+      ]
+    },
+    "n": {
+      "sheet": "minecraft-wiki/horse.png",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#ff00ff"
+      ]
+    },
+    "p": {
+      "sheet": "minecraft-wiki/creeper.png",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#ff00ff"
+      ]
     }
   }
 }
