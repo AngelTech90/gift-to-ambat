@@ -39,9 +39,20 @@ export function buildManifest(
     return { ok: false, missing };
   }
 
+  const generatedAt = Date.now();
+  // Cache busting: sprite filenames are stable, so every URL carries
+  // ?v=<generatedAt>. A phone browser that kept the old PNG under the same
+  // name refetches because the URL changed with each manifest build.
+  for (const teamId of Object.keys(sprites) as TeamId[]) {
+    for (const piece of PIECE_TYPES) {
+      const entry = sprites[teamId][piece];
+      if (entry) entry.file = `${entry.file}?v=${generatedAt}`;
+    }
+  }
+
   const manifest: ManifestFile = {
     version: 1,
-    generatedAt: Date.now(),
+    generatedAt,
     sprites,
   };
   writeFileSync(join(spritesDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');

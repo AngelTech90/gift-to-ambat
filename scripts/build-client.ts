@@ -6,6 +6,11 @@ const distDir = join(process.cwd(), 'public/dist');
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 
+// Build identity for cache busting: changes on every build, so stamped URLs
+// (?v=...) never collide with a phone browser's cache.
+const gitHash = Bun.spawnSync(['git', 'rev-parse', '--short', 'HEAD']).stdout.toString().trim();
+const BUILD_ID = `${Date.now().toString(36)}-${gitHash || 'nogit'}`;
+
 const cssChunks: string[] = [];
 
 function hashPath(filePath: string): string {
@@ -57,6 +62,10 @@ const mainRes = await Bun.build({
   target: 'browser',
   minify: true,
   plugins: [cssModulesPlugin],
+  // Cache busting: the bundle reads __BUILD_ID__ to stamp asset URLs at
+  // runtime (manifest fetch, anim strips), so a phone browser that kept old
+  // stable-named files refetches them after every deploy.
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
 });
 
 if (!mainRes.success) {
@@ -65,6 +74,13 @@ if (!mainRes.success) {
 }
 
 writeFileSync(join(distDir, 'main.css'), cssChunks.join('\n\n'), 'utf8');
+
+// Stamp the HTML document's asset URLs with the build id. The committed
+// public/index.html carries __BUILD_ID__ placeholders; no-store on the
+// document plus changing query strings guarantees phones see each deploy.
+const htmlPath = join(process.cwd(), 'public/index.html');
+const html = readFileSync(htmlPath, 'utf8');
+writeFileSync(htmlPath, html.replaceAll('__BUILD_ID__', BUILD_ID), 'utf8');
 
 const workerRes = await Bun.build({
   entrypoints: ['src/client/bot/worker.ts'],

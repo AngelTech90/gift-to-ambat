@@ -1,5 +1,6 @@
 import { TEAM_IDS, type PieceType, type TeamId } from '../shared/types.ts';
 import { validateStrip, type PieceAnimSet, type StripSpec } from './spriteAnimation.ts';
+import { bust } from './buildId.ts';
 
 /**
  * Optional frame-strip animation sets per team/piece. Pieces without an entry
@@ -92,7 +93,13 @@ export function loadAnimSets(raw: unknown): { sets: AnimSets; errors: string[] }
   return { sets, errors };
 }
 
-/** The built-in strips shipped with the app. */
+/** The built-in strips shipped with the app, URLs cache-busted per build. */
 export function builtinAnimSets(): AnimSets {
-  return loadAnimSets(STRIPS).sets;
+  const { sets } = loadAnimSets(STRIPS);
+  for (const pieces of Object.values(sets)) {
+    for (const set of Object.values(pieces ?? {})) {
+      if (set) set.idle.file = bust(set.idle.file);
+    }
+  }
+  return sets;
 }

@@ -10,6 +10,7 @@ import {
   type StripSpec,
 } from './spriteAnimation.ts';
 import { builtinAnimSets, loadAnimSets } from './animSets.ts';
+import { bust } from './buildId.ts';
 
 const idle: StripSpec = { file: '/a/idle.png', frames: 4, frameW: 16, frameH: 16, fps: 8, loop: true };
 const attack: StripSpec = { file: '/a/attack.png', frames: 3, frameW: 16, frameH: 16, fps: 12, loop: false };
@@ -96,9 +97,9 @@ describe('stripFluidStyle (app variant, square-cell strips)', () => {
 describe('animSets', () => {
   test('builtin strips validate and cover every sliced piece', () => {
     const sets = builtinAnimSets();
-    // Mario team is fully animated (all 6 pieces).
+    // Mario team is fully animated (all 6 pieces); URLs are cache-busted.
     for (const p of ['k', 'q', 'r', 'b', 'n', 'p'] as const) {
-      expect(sets.mario?.[p]?.idle.file).toBe(`/assets/anim/mario.${p}.idle.png`);
+      expect(sets.mario?.[p]?.idle.file).toBe(bust(`/assets/anim/mario.${p}.idle.png`));
     }
     expect(sets.donkeykong?.r?.idle.frames).toBe(10);
     expect(sets.donkeykong?.k?.idle.frames).toBe(4);
@@ -116,7 +117,7 @@ describe('animSets', () => {
     const errors: string[] = [];
     for (const [team, pieces] of Object.entries(sets)) {
       for (const [piece, set] of Object.entries(pieces!)) {
-        const file = set!.idle.file.replace('/assets/', 'public/assets/');
+        const file = set!.idle.file.replace(/\?v=.*$/, '').replace('/assets/', 'public/assets/');
         if (!existsSync(file)) {
           errors.push(`${file}: missing`);
           continue;

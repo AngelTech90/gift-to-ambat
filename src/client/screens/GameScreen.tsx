@@ -18,6 +18,7 @@ import { ResultCard } from '../components/ResultCard.tsx';
 import { builtinAnimSets } from '../animSets.ts';
 import { gameReducer, initialGameUiState } from '../gameReducer.ts';
 import { useSettings } from '../SettingsContext.tsx';
+import { BUILD_ID } from '../buildId.ts';
 import type { ManifestFile, SpriteManifest } from '../sprites.ts';
 import { TEAMS } from '../teams.ts';
 import styles from './GameScreen.module.css';
@@ -37,7 +38,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
 
   // Load sprite manifest once
   useEffect(() => {
-    void fetch('/assets/sprites/manifest.json')
+    void fetch(`/assets/sprites/manifest.json?v=${encodeURIComponent(BUILD_ID)}`)
       .then((r) => (r.ok ? (r.json() as Promise<ManifestFile>) : null))
       .then((m) => {
         if (m?.sprites) setManifest(m.sprites);

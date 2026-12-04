@@ -676,7 +676,10 @@ export function createFetchHandler(db: Database, publicDir: string) {
       return new Response(Bun.file(indexPath), {
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'no-cache',
+          // The HTML document must never be cached: it carries the build-stamped
+          // asset URLs, so a cached document means a stale deploy on phone
+          // browsers that ignore revalidation hints.
+          'Cache-Control': 'no-store',
         },
       });
     } catch {
