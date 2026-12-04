@@ -346,3 +346,13 @@ describe('CORE Spec Verification', () => {
     expect(stderr.trim().split('\n').length).toBe(1);
   });
 });
+
+describe('static asset cache policy', () => {
+  test('assets revalidate instead of immutable caching (stale-deploy bug)', async () => {
+    const db = openDb(':memory:');
+    const handler = createFetchHandler(db, 'public');
+    const res = await handler(new Request('http://localhost/dist/main.css'));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('no-cache');
+  });
+});

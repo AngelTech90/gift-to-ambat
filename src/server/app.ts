@@ -654,11 +654,12 @@ export function createFetchHandler(db: Database, publicDir: string) {
 
       if (relPath !== '' && existsSync(candidate) && statSync(candidate).isFile()) {
         const ext = extname(candidate).toLowerCase();
-        const isAsset = decodedPath.startsWith('/assets/') || decodedPath.startsWith('/dist/');
         return new Response(Bun.file(candidate), {
           headers: {
             'Content-Type': MIME_TYPES[ext] ?? 'application/octet-stream',
-            'Cache-Control': isAsset ? 'public, max-age=31536000, immutable' : 'no-cache',
+            // Filenames are stable (no content hash), so browsers must revalidate
+            // instead of caching assets for a year — otherwise deploys go stale.
+            'Cache-Control': 'no-cache',
           },
         });
       }
