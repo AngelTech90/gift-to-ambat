@@ -1,0 +1,282 @@
+{
+  "mario": {
+    "k": {
+      "sheet": "SMM Mario.png",
+      "x": 3,
+      "y": 100,
+      "w": 30,
+      "h": 30,
+      "bg": [
+        "#93bbec"
+      ]
+    },
+    "q": {
+      "sheet": "SMW Peach.png",
+      "x": 278,
+      "y": 73,
+      "w": 25,
+      "h": 31,
+      "bg": [
+        "#93bbec",
+        "#1b5999"
+      ]
+    },
+    "b": {
+      "sheet": "SMW Toad.png",
+      "x": 9,
+      "y": 1998,
+      "w": 22,
+      "h": 21,
+      "bg": [
+        "#93bbec",
+        "#c2d6ff"
+      ]
+    },
+    "n": {
+      "sheet": "SMW Yoshi.png",
+      "x": 183,
+      "y": 68,
+      "w": 26,
+      "h": 33,
+      "bg": [
+        "#60d0e0"
+      ]
+    },
+    "p": {
+      "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png",
+      "x": 11,
+      "y": 17,
+      "w": 16,
+      "h": 18,
+      "bg": [
+        "#009e00",
+        "#00c0c0"
+      ]
+    },
+    "r": {
+      "sheet": "SMB3 Enemies 25685.png",
+      "x": 376,
+      "y": 675,
+      "w": 24,
+      "h": 32,
+      "bg": [
+        "#9653a5",
+        "#29587c"
+      ]
+    }
+  },
+  "zelda": {
+    "q": {
+      "sheet": "ALttP Zelda Maidens.png",
+      "x": 11,
+      "y": 71,
+      "w": 18,
+      "h": 25,
+      "bg": [
+        "#ff00ff"
+      ]
+    }
+  },
+  "kirby": {
+    "k": {
+      "sheet": "KSS Kirby.png",
+      "x": 62,
+      "y": 26,
+      "w": 20,
+      "h": 25,
+      "bg": [
+        "#7c80e0"
+      ]
+    },
+    "q": {
+      "sheet": "KA Meta Knight.png",
+      "x": 129,
+      "y": 715,
+      "w": 16,
+      "h": 15,
+      "bg": [
+        "#00ffff",
+        "#e75f13"
+      ]
+    },
+    "r": {
+      "sheet": "KA King Dedede.png",
+      "x": 29,
+      "y": 426,
+      "w": 24,
+      "h": 27,
+      "bg": [
+        "#749cd4",
+        "#546e8c"
+      ]
+    },
+    "p": {
+      "sheet": "KA Enemies.png",
+      "x": 316,
+      "y": 210,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#546eb4",
+        "#5878c8"
+      ]
+    }
+  },
+  "sonic": {
+    "k": {
+      "sheet": "Sonic 3 54410.png",
+      "x": 22,
+      "y": 252,
+      "w": 38,
+      "h": 48,
+      "bg": [
+        "#25661a",
+        "#0d4807"
+      ]
+    },
+    "r": {
+      "sheet": "SNK Knuckles.png",
+      "x": 33,
+      "y": 292,
+      "w": 36,
+      "h": 36,
+      "bg": [
+        "#008080"
+      ]
+    },
+    "b": {
+      "sheet": "SNK Tails.png",
+      "x": 25,
+      "y": 662,
+      "w": 44,
+      "h": 34,
+      "bg": [
+        "#0d4807",
+        "#25661a",
+        "#22b14c"
+      ]
+    }
+  },
+  "pacman": {
+    "k": {
+      "sheet": "Pac-Man NES.png",
+      "x": 541,
+      "y": 94,
+      "w": 29,
+      "h": 26,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    },
+    "q": {
+      "sheet": "Pac-Man NES.png",
+      "x": 507,
+      "y": 158,
+      "w": 16,
+      "h": 14,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    },
+    "r": {
+      "sheet": "Pac-Man NES.png",
+      "x": 507,
+      "y": 141,
+      "w": 16,
+      "h": 14,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    },
+    "b": {
+      "sheet": "Pac-Man NES.png",
+      "x": 507,
+      "y": 175,
+      "w": 16,
+      "h": 14,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    },
+    "n": {
+      "sheet": "Pac-Man NES.png",
+      "x": 507,
+      "y": 192,
+      "w": 16,
+      "h": 14,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    },
+    "p": {
+      "sheet": "Pac-Man NES.png",
+      "x": 507,
+      "y": 126,
+      "w": 16,
+      "h": 16,
+      "bg": [
+        "#000000",
+        "#404040"
+      ]
+    }
+  },
+  "donkeykong": {
+    "k": {
+      "sheet": "DKC GBA Donkey Kong.png",
+      "x": 3,
+      "y": 5,
+      "w": 42,
+      "h": 28,
+      "bg": [
+        "#78e8f8"
+      ]
+    },
+    "b": {
+      "sheet": "DKC GBA Diddy Kong.png",
+      "x": 36,
+      "y": 26,
+      "w": 24,
+      "h": 30,
+      "bg": [
+        "#0f8461"
+      ]
+    },
+    "r": {
+      "sheet": "DKC GBA Cranky Cabin.png",
+      "x": 2,
+      "y": 32,
+      "w": 34,
+      "h": 43,
+      "bg": [
+        "#505868"
+      ]
+    },
+    "p": {
+      "sheet": "DKC GBA Kritter.png",
+      "x": 150,
+      "y": 141,
+      "w": 34,
+      "h": 42,
+      "bg": [
+        "#505868"
+      ]
+    }
+  },
+  "minecraft": {
+    "k": {
+      "sheet": "OGA Steve.png",
+      "x": 24,
+      "y": 0,
+      "w": 16,
+      "h": 64,
+      "bg": [
+        "#ffffff"
+      ]
+    }
+  }
+}

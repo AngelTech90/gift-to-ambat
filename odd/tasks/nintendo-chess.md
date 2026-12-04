@@ -16,8 +16,8 @@ New specs (2D sprite direction): `/home/goldentiger/gift-to-ambat/new-specs/{SOU
 - T9 [S5]: 3D procedural sprite renderer (scripts/sprite-renderer-main.ts + render-sprites.ts, headless Chromium/Playwright) — DONE but SUPERSEDED by 2D pixel sprites per user decision.
 - T10 [S5]: 2D sheet import pipeline (scripts/import-sprites.py + import-sprites.ts, data/sprite-crops.json) — DONE pipeline, crop map partially verified.
 - T11 [S5]: Download sheets from Spriters Resource via user's Chrome CDP (scripts/sr-fetch.py) — 14 sheets fetched into assets/ (see assets/ dir). DONE.
-- T12 [S5]: Verify each crop in data/sprite-crops.json against the sheet and fix coordinates. IN PROGRESS — see Handoff Notes.
-- T13 [S5]: Remaining 11 gap slots (Impa, Adeleine, Rick, Amy, Chao, Rambi, Alex, Iron Golem, Villager, Horse, Creeper) keep 3D procedural renders until sheets found. PENDING.
+- T12 [S5]: Verify each crop in data/sprite-crops.json against the sheet and fix coordinates. DONE — all 42 sprites verified visually (kirby p/k/q/r, mario b/n/r/q, pacman x6, dk b/k/p/r, minecraft/k, sonic/b, zelda/q). import-sprites.py factor now capped by canvas width (wide sprites no longer clip).
+- T13 [S5]: Remaining 11 gap slots (Impa, Adeleine, Rick, Amy, Chao, Rambi, Alex, Iron Golem, Villager, Horse, Creeper) keep 3D procedural renders until sheets found. CONFIRMED — no sheets for these slots in assets/; 3D renders remain.
 - T14 [S5]: Per-franchise board themes (ambient look per selected team). DONE — CSS custom props keyed by data-franchise on GameScreen root (franchise = white team, UI-S14 default), sourced from external chatbot draft (claude-chatbot-files/) and adapted to real module class names. Wired: src/client/styles/board-themes.css, Board.module.css frame token, GameScreen.module.css page backdrop. Tests: ui.test.ts T14 wiring check (RED->GREEN), 41/41 suite, typecheck clean (incl. pre-existing render-sprites.ts outfile fix), build:client ok.
 - T15 [S5]: Rebuild main.css + redeploy after all sprites finalized. PENDING.
 

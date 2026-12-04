@@ -85,7 +85,8 @@ def main() -> int:
         arr = arr[y0:y1, x0:x1]
 
         target_h = slot["targetH"]
-        factor = max(1, target_h // arr.shape[0])
+        # Cap the factor by width too: wide sprites must not overflow the canvas.
+        factor = max(1, min(target_h // arr.shape[0], canvas // arr.shape[1]))
         if factor > 1:
             arr = np.repeat(np.repeat(arr, factor, axis=0), factor, axis=1)
 
