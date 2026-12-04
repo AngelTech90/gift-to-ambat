@@ -32,8 +32,10 @@ interface CropSpec {
   y: number;
   w: number;
   h: number;
-  bg?: string;
+  bg?: string | string[];
   flipX?: boolean;
+  /** Optional per-slot override of TARGET_HEIGHT[piece] (e.g. kirby/k smaller). */
+  targetH?: number;
 }
 
 type CropMap = Partial<Record<TeamId, Partial<Record<PieceType, CropSpec>>>>;
@@ -62,7 +64,7 @@ async function main() {
         h: spec.h,
         bg: spec.bg,
         flipX: spec.flipX,
-        targetH: TARGET_HEIGHT[piece],
+        targetH: spec.targetH ?? TARGET_HEIGHT[piece],
       });
     }
   }
