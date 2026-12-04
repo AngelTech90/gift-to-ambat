@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { FRANCHISES, type Franchise } from '../shared/types.ts';
 
-export const LATEST_SCHEMA_VERSION = 1;
+export const LATEST_SCHEMA_VERSION = 2;
 
 export const MIGRATION_V1_SQL = `
 CREATE TABLE matches (
@@ -58,7 +58,24 @@ CREATE TABLE favorites (
   track_id   TEXT PRIMARY KEY NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
   created_at INTEGER NOT NULL
 );
+
 `;
+
+export const MIGRATION_V2_SQL = `
+CREATE TABLE tracks_v2 (
+  id         TEXT PRIMARY KEY NOT NULL,
+  franchise  TEXT NOT NULL CHECK (franchise IN ('mario','zelda','kirby','sonic','pacman','minecraft','donkeykong','other')),
+  title      TEXT NOT NULL,
+  composer   TEXT,
+  youtube_id TEXT CHECK (youtube_id IS NULL OR length(youtube_id) = 11),
+  audio_file TEXT,
+  sort       INTEGER NOT NULL
+);
+INSERT INTO tracks_v2 SELECT id, franchise, title, composer, youtube_id, audio_file, sort FROM tracks;
+DROP TABLE tracks;
+ALTER TABLE tracks_v2 RENAME TO tracks;
+`;
+
 
 export function migrate(db: Database): void {
   const row = db.query<{ user_version: number }, []>('PRAGMA user_version').get();
@@ -75,6 +92,18 @@ export function migrate(db: Database): void {
     });
     runV1.immediate();
   }
+
+  if (currentVersion < 2) {
+    // The v1 schema froze the music franchise list into a CHECK constraint;
+    // rebuild the tracks table so 'donkeykong' tracks can be seeded. Runs
+    // with foreign_keys OFF (see openDb) so favorites rows are not cascaded
+    // away when the old table is dropped.
+    const runV2 = db.transaction(() => {
+      db.exec(MIGRATION_V2_SQL);
+      db.exec('PRAGMA user_version = 2;');
+    });
+    runV2.immediate();
+  }
 }
 
 export function openDb(dbPath: string): Database {
@@ -82,8 +111,12 @@ export function openDb(dbPath: string): Database {
     mkdirSync(dirname(dbPath), { recursive: true });
   }
   const db = new Database(dbPath);
-  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
+  // Migrations run with foreign_keys disabled so table rebuilds cannot
+  // cascade-delete dependent rows; normal operation re-enables them.
+  db.exec('PRAGMA foreign_keys = OFF;');
   migrate(db);
+  db.exec('PRAGMA foreign_keys = ON;');
   return db;
 }
 

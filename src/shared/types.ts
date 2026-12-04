@@ -3,7 +3,7 @@ export type MatchId = Brand<string, 'MatchId'>;
 export type TrackId = Brand<string, 'TrackId'>;
 
 export type TeamId = 'mario' | 'zelda' | 'kirby' | 'sonic' | 'pacman' | 'minecraft' | 'donkeykong';
-export type Franchise = 'mario' | 'zelda' | 'kirby' | 'sonic' | 'pacman' | 'minecraft' | 'other';
+export type Franchise = 'mario' | 'zelda' | 'kirby' | 'sonic' | 'pacman' | 'minecraft' | 'donkeykong' | 'other';
 export type Color = 'w' | 'b';
 export type PieceType = 'k' | 'q' | 'r' | 'b' | 'n' | 'p';
 export type PromotionPiece = 'q' | 'r' | 'b' | 'n';
@@ -31,6 +31,7 @@ export const FRANCHISES: readonly Franchise[] = [
   'sonic',
   'pacman',
   'minecraft',
+  'donkeykong',
   'other',
 ] as const;
 

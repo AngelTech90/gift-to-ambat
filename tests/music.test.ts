@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   createInitialQueue,
   currentTrack,
@@ -100,5 +102,11 @@ describe('MUSIC Spec Verification', () => {
       tracks: [{ id: 'a', franchise: 'mario', title: 'A', youtubeId: 'NTa6Xbzfq1U', sort: 1 }],
     });
     expect(good.ok).toBe(true);
+  });
+
+  test('the shipped data/playlist.json validates (server must boot)', () => {
+    const raw = readFileSync(join(import.meta.dir, '..', 'data', 'playlist.json'), 'utf8');
+    const res = validatePlaylist(JSON.parse(raw));
+    expect(res.ok).toBe(true);
   });
 });

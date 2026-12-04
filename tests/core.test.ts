@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { Database } from 'bun:sqlite';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { openDb, seedTracks } from '../src/server/db.ts';
+import { tmpdir } from 'node:os';
+import { LATEST_SCHEMA_VERSION, openDb, seedTracks } from '../src/server/db.ts';
 import { createFetchHandler } from '../src/server/app.ts';
 import { START_FEN, type MatchDTO } from '../src/shared/types.ts';
 
@@ -30,11 +31,11 @@ async function reqJson(
 }
 
 describe('CORE Spec Verification', () => {
-  test('1. migrate on fresh DB sets user_version=1, foreign_keys=1; user_version=99 throws db_newer_than_app', () => {
+  test('1. migrate on fresh DB sets user_version=LATEST, foreign_keys=1; user_version=99 throws db_newer_than_app', () => {
     const db = openDb(':memory:');
     const uv = db.query<{ user_version: number }, []>('PRAGMA user_version').get();
     const fk = db.query<{ foreign_keys: number }, []>('PRAGMA foreign_keys').get();
-    expect(uv?.user_version).toBe(1);
+    expect(uv?.user_version).toBe(LATEST_SCHEMA_VERSION);
     expect(fk?.foreign_keys).toBe(1);
     db.close();
 
@@ -45,6 +46,43 @@ describe('CORE Spec Verification', () => {
       migrate(newer);
     }).toThrow('db_newer_than_app');
     newer.close();
+  });
+
+  test('schema v2: an existing v1 DB gains the donkeykong franchise; tracks and favorites survive', () => {
+    // Recreate the v1 schema exactly as shipped before the DK playlist.
+    const dir = mkdtempSync(join(tmpdir(), 'nc-migrate-'));
+    const dbPath = join(dir, 'chess.db');
+    const raw = new Database(dbPath);
+    raw.exec(`CREATE TABLE tracks (
+      id TEXT PRIMARY KEY NOT NULL,
+      franchise TEXT NOT NULL CHECK (franchise IN ('mario','zelda','kirby','sonic','pacman','minecraft','other')),
+      title TEXT NOT NULL,
+      composer TEXT,
+      youtube_id TEXT CHECK (youtube_id IS NULL OR length(youtube_id) = 11),
+      audio_file TEXT,
+      sort INTEGER NOT NULL
+    );`);
+    raw.exec(`CREATE TABLE favorites (
+      track_id TEXT PRIMARY KEY NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
+      created_at INTEGER NOT NULL
+    );`);
+    raw.exec("INSERT INTO tracks (id, franchise, title, sort) VALUES ('old-track', 'mario', 'Old', 1);");
+    raw.exec("INSERT INTO favorites (track_id, created_at) VALUES ('old-track', 123);");
+    raw.exec('PRAGMA user_version = 1;');
+    raw.close();
+
+    const db = openDb(dbPath);
+    const uv = db.query<{ user_version: number }, []>('PRAGMA user_version').get();
+    expect(uv?.user_version).toBe(LATEST_SCHEMA_VERSION);
+    // Old data survives the rebuild.
+    const old = db.query<{ id: string }, [string]>('SELECT id FROM tracks WHERE id = ?').get('old-track');
+    expect(old?.id).toBe('old-track');
+    const fav = db.query<{ track_id: string }, []>('SELECT track_id FROM favorites').get();
+    expect(fav?.track_id).toBe('old-track');
+    // The new CHECK accepts donkeykong tracks.
+    db.exec("INSERT INTO tracks (id, franchise, title, sort) VALUES ('dk', 'donkeykong', 'DK', 2);");
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
   });
 
   test('2. POST /matches with same team on both sides succeeds with START_FEN, ply=0, active', async () => {
@@ -354,5 +392,13 @@ describe('static asset cache policy', () => {
     const res = await handler(new Request('http://localhost/dist/main.css'));
     expect(res.status).toBe(200);
     expect(res.headers.get('Cache-Control')).toBe('no-cache');
+  });
+
+  test('the HTML document is never cached (phone browsers must see every deploy)', async () => {
+    const db = openDb(':memory:');
+    const handler = createFetchHandler(db, 'public');
+    const res = await handler(new Request('http://localhost/'));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
   });
 });
