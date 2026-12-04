@@ -7,8 +7,14 @@ rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 
 // Build identity for cache busting: changes on every build, so stamped URLs
-// (?v=...) never collide with a phone browser's cache.
-const gitHash = Bun.spawnSync(['git', 'rev-parse', '--short', 'HEAD']).stdout.toString().trim();
+// (?v=...) never collide with a phone browser's cache. The Docker builder
+// image has no git — fall back to the timestamp alone.
+let gitHash = '';
+try {
+  gitHash = Bun.spawnSync(['git', 'rev-parse', '--short', 'HEAD']).stdout.toString().trim();
+} catch {
+  gitHash = '';
+}
 const BUILD_ID = `${Date.now().toString(36)}-${gitHash || 'nogit'}`;
 
 const cssChunks: string[] = [];
