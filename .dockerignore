@@ -1,7 +1,6 @@
 node_modules
 dist
 public/dist
-public/assets/sprites
 public/engine
 .git
 .env
