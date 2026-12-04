@@ -9,6 +9,9 @@
 
 export type AnimState = 'idle' | 'walk' | 'attack' | 'hurt' | 'death';
 
+/** How long a moved piece glides/walks across the board (CSS transition + walk strip). */
+export const WALK_MS = 1350;
+
 /** States that play once and hold their last frame. */
 export const ONE_SHOT_STATES: ReadonlyArray<AnimState> = ['attack', 'hurt', 'death'];
 

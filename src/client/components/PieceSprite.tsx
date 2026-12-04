@@ -2,10 +2,11 @@ import React, { useEffect, useState, type CSSProperties } from 'react';
 import type { Color, PieceType, TeamId } from '../../shared/types.ts';
 import type { SpriteManifest } from '../sprites.ts';
 import type { PieceAnimSet } from '../spriteAnimation.ts';
-import { ONE_SHOT_STATES, resolveStrip, stripFluidStyle } from '../spriteAnimation.ts';
+import { ONE_SHOT_STATES, WALK_MS, resolveStrip, stripFluidStyle } from '../spriteAnimation.ts';
 import { TEAMS } from '../teams.ts';
 import styles from './PieceSprite.module.css';
 import './piece-animation.css';
+import './piece-walk.css'; // must come after piece-animation.css (overrides its walk timing)
 
 /** Board-square units: where this piece starts gliding from (its origin square). */
 export interface EnterOffset {
@@ -77,10 +78,24 @@ export function PieceSprite({
     return () => cancelAnimationFrame(raf);
   }, [enter?.dx, enter?.dy, eventId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A moved piece is "walking" for WALK_MS: the slot glides (CSS transition) and
+  // its walk strip plays. Pieces with no walk strip keep idle (resolveStrip falls
+  // back), so rooks, Minecraft pieces etc. just glide.
+  const [walking, setWalking] = useState(false);
+  useEffect(() => {
+    if (!enter || isReducedMotion || captured) {
+      setWalking(false);
+      return;
+    }
+    setWalking(true);
+    const t = window.setTimeout(() => setWalking(false), WALK_MS);
+    return () => window.clearTimeout(t);
+  }, [enter?.dx, enter?.dy, eventId, isReducedMotion, captured]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const dx = atOrigin && enter ? enter.dx : 0;
   const dy = atOrigin && enter ? enter.dy : 0;
 
-  const resolved = anim ? resolveStrip(anim, captured ? 'death' : (action ?? 'idle')) : null;
+  const resolved = anim ? resolveStrip(anim, captured ? 'death' : (action ?? (walking ? 'walk' : 'idle'))) : null;
   const strip = resolved?.strip ?? null;
   const actionClass = !captured && action === 'attack' ? 'ps-lunge' : !captured && action === 'hurt' ? 'ps-shake' : '';
   // Restart one-shot playback (action motion, non-looping strips) per event;
@@ -107,7 +122,7 @@ export function PieceSprite({
     .filter(Boolean)
     .join(' ');
 
-  const slotStyle = { '--ps-dx': `${dx}`, '--ps-dy': `${dy}` } as CSSProperties;
+  const slotStyle = { '--ps-dx': `${dx}`, '--ps-dy': `${dy}`, '--ps-walk-ms': `${WALK_MS}ms` } as CSSProperties;
   const hopKey = `hop-${eventId}`;
   const actionKey = `action-${action ?? 'none'}-${eventId}`;
   const layerKey = needsRestart ? actionKey : 'static';
@@ -117,7 +132,7 @@ export function PieceSprite({
       className={wrapClasses}
       style={!selected && idleDelayMs !== undefined ? { animationDelay: `${idleDelayMs}ms` } : undefined}
     >
-      <div className={`ps-slot${captured ? ' ps-captured' : ''}`} style={slotStyle}>
+      <div className={`ps-slot${captured ? ' ps-captured' : ''}${walking ? ' ps-walking' : ''}`} style={slotStyle}>
         <div key={hopKey} className={enter && !isReducedMotion ? 'ps-hop' : undefined}>
           <div key={layerKey} className={`ps-action${actionClass ? ` ${actionClass}` : ''}`}>
             {frameStyle ? (
