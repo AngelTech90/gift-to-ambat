@@ -5,6 +5,7 @@ import { BOT_PRESETS } from '../bot/protocol.ts';
 import { usePlayer } from '../player/PlayerProvider.tsx';
 import { useSettings } from '../SettingsContext.tsx';
 import { TEAMS } from '../teams.ts';
+import { KingIcon } from './KingIcon.tsx';
 import styles from './TeamSelect.module.css';
 
 interface TeamSelectProps {
@@ -91,7 +92,7 @@ export function TeamSelect({ mode, onNavigate }: TeamSelectProps) {
                 style={{ '--card-color': def.themeColor } as React.CSSProperties}
                 onClick={() => pickWhite(id)}
               >
-                <img src={`/assets/sprites/${id}/k.svg`} alt={def.name} className={styles.teamImg} draggable={false} />
+                <KingIcon team={id} alt={def.name} className={styles.teamImg} reducedMotion={settings.reducedMotion === 'on'} />
                 <span className={styles.teamName}>{def.name}</span>
               </button>
             );
@@ -112,7 +113,7 @@ export function TeamSelect({ mode, onNavigate }: TeamSelectProps) {
                 style={{ '--card-color': def.themeColor } as React.CSSProperties}
                 onClick={() => pickBlack(id)}
               >
-                <img src={`/assets/sprites/${id}/k.svg`} alt={def.name} className={styles.teamImg} draggable={false} />
+                <KingIcon team={id} alt={def.name} className={styles.teamImg} reducedMotion={settings.reducedMotion === 'on'} />
                 <span className={styles.teamName}>{def.name}</span>
               </button>
             );
