@@ -2,7 +2,7 @@ import React, { useEffect, useState, type CSSProperties } from 'react';
 import type { Color, PieceType, TeamId } from '../../shared/types.ts';
 import type { SpriteManifest } from '../sprites.ts';
 import type { PieceAnimSet } from '../spriteAnimation.ts';
-import { ONE_SHOT_STATES, WALK_MS, resolveStrip, stripFluidStyle } from '../spriteAnimation.ts';
+import { ONE_SHOT_STATES, WALK_MS, pieceStripState, resolveStrip, stripFluidStyle } from '../spriteAnimation.ts';
 import { TEAMS } from '../teams.ts';
 import styles from './PieceSprite.module.css';
 import './piece-animation.css';
@@ -95,7 +95,7 @@ export function PieceSprite({
   const dx = atOrigin && enter ? enter.dx : 0;
   const dy = atOrigin && enter ? enter.dy : 0;
 
-  const resolved = anim ? resolveStrip(anim, captured ? 'death' : (action ?? (walking ? 'walk' : 'idle'))) : null;
+  const resolved = anim ? resolveStrip(anim, captured ? 'death' : pieceStripState(walking, action)) : null;
   const strip = resolved?.strip ?? null;
   const actionClass = !captured && action === 'attack' ? 'ps-lunge' : !captured && action === 'hurt' ? 'ps-shake' : '';
   // Restart one-shot playback (action motion, non-looping strips) per event;

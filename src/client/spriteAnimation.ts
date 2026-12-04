@@ -44,6 +44,18 @@ export function resolveStrip(
   return { state: 'idle', strip: set.idle };
 }
 
+/**
+ * Which anim state a live (non-captured) piece renders.
+ * Priority: walking wins over action — the mover glides across the board, so it
+ * must show its walk cycle; the attack lunge is CSS motion on top of the strip
+ * (`ps-lunge`), not a strip replacement. Most pieces have no attack strip yet,
+ * so letting `action` win silently downgrades every move to the idle pose.
+ */
+export function pieceStripState(walking: boolean, action: 'attack' | 'hurt' | null): AnimState {
+  if (walking) return 'walk';
+  return action ?? 'idle';
+}
+
 /** Frame index at a given time. Pure, so it can be tested without a DOM. */
 export function frameAt(timeMs: number, fps: number, frames: number, loop: boolean): number {
   if (frames <= 1) return 0;

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   frameAt,
+  pieceStripState,
   resolveStrip,
   stripFluidStyle,
   stripStyle,
@@ -30,7 +31,20 @@ describe('spriteAnimation (chatbot base code)', () => {
     const hurt = resolveStrip(set, 'hurt');
     expect(hurt.state).toBe('idle');
     expect(hurt.strip).toBe(idle);
-    expect(resolveStrip(set, 'walk').state).toBe('idle'); // walk is CSS-only
+    expect(resolveStrip(set, 'walk').state).toBe('idle'); // set has no walk strip -> idle fallback
+  });
+
+  test('pieceStripState: walking wins over the attack lunge (mover glides on its walk cycle)', () => {
+    // A moving piece gets action='attack' for the CSS lunge, but its strip must
+    // be the walk cycle while gliding — no piece ships an attack strip today,
+    // so any other priority downgrades every move to the idle pose.
+    expect(pieceStripState(true, 'attack')).toBe('walk');
+    expect(pieceStripState(true, 'hurt')).toBe('walk');
+    expect(pieceStripState(true, null)).toBe('walk');
+    // After the glide, the one-shot action state (or idle) takes over.
+    expect(pieceStripState(false, 'attack')).toBe('attack');
+    expect(pieceStripState(false, 'hurt')).toBe('hurt');
+    expect(pieceStripState(false, null)).toBe('idle');
   });
 
   test('validateStrip accepts a valid entry and rejects bad ones', () => {
