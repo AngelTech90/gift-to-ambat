@@ -7,7 +7,8 @@
       "title": "Ground Theme (Super Mario Bros.)",
       "composer": "Koji Kondo",
       "youtubeId": "NTa6Xbzfq1U",
-      "sort": 1
+      "sort": 1,
+      "audioFile": "/assets/music/NTa6Xbzfq1U.mp3"
     },
     {
       "id": "mario-gusty-garden",
@@ -15,7 +16,8 @@
       "title": "Gusty Garden Galaxy",
       "composer": "Mahito Yokota",
       "youtubeId": "QWhhMxrX-Qw",
-      "sort": 2
+      "sort": 2,
+      "audioFile": null
     },
     {
       "id": "zelda-overworld",
@@ -23,7 +25,8 @@
       "title": "Hyrule Field / Main Theme",
       "composer": "Koji Kondo",
       "youtubeId": "cGufy1PAeTU",
-      "sort": 3
+      "sort": 3,
+      "audioFile": "/assets/music/cGufy1PAeTU.mp3"
     },
     {
       "id": "zelda-lost-woods",
@@ -31,7 +34,8 @@
       "title": "Lost Woods (Saria's Song)",
       "composer": "Koji Kondo",
       "youtubeId": "-uInmFU6JkU",
-      "sort": 4
+      "sort": 4,
+      "audioFile": null
     },
     {
       "id": "kirby-green-greens",
@@ -39,7 +43,8 @@
       "title": "Green Greens",
       "composer": "Jun Ishikawa",
       "youtubeId": "OCH6nQYflwY",
-      "sort": 5
+      "sort": 5,
+      "audioFile": null
     },
     {
       "id": "kirby-gourmet-race",
@@ -47,7 +52,8 @@
       "title": "Gourmet Race",
       "composer": "Jun Ishikawa",
       "youtubeId": "FAByWyvuu7s",
-      "sort": 6
+      "sort": 6,
+      "audioFile": null
     },
     {
       "id": "sonic-green-hill",
@@ -55,7 +61,8 @@
       "title": "Green Hill Zone",
       "composer": "Masato Nakamura",
       "youtubeId": "G-i8HYi1QH0",
-      "sort": 7
+      "sort": 7,
+      "audioFile": "/assets/music/G-i8HYi1QH0.mp3"
     },
     {
       "id": "pacman-theme",
@@ -63,7 +70,8 @@
       "title": "Pac-Man Theme",
       "composer": "Toshio Kai",
       "youtubeId": "BxYzj4W2f2k",
-      "sort": 8
+      "sort": 8,
+      "audioFile": null
     },
     {
       "id": "minecraft-sweden",
@@ -71,7 +79,8 @@
       "title": "Sweden",
       "composer": "C418",
       "youtubeId": "_3ngiSxVCug",
-      "sort": 9
+      "sort": 9,
+      "audioFile": null
     },
     {
       "id": "dk-aquatic-ambience",
@@ -79,7 +88,8 @@
       "title": "Aquatic Ambience (Donkey Kong Country)",
       "composer": "David Wise",
       "youtubeId": "CKAc3nYEatw",
-      "sort": 10
+      "sort": 10,
+      "audioFile": null
     }
   ]
 }
