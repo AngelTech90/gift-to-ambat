@@ -1,40 +1,40 @@
 {
   "version": 1,
-  "generatedAt": 1796352144610,
+  "generatedAt": 1796409379586,
   "sprites": {
     "mario": {
       "k": {
-        "file": "/assets/sprites/mario/k.png",
+        "file": "/assets/sprites/mario/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/mario/q.png",
+        "file": "/assets/sprites/mario/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/mario/r.png",
+        "file": "/assets/sprites/mario/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/mario/b.png",
+        "file": "/assets/sprites/mario/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/mario/n.png",
+        "file": "/assets/sprites/mario/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/mario/p.png",
+        "file": "/assets/sprites/mario/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -42,37 +42,37 @@
     },
     "zelda": {
       "k": {
-        "file": "/assets/sprites/zelda/k.png",
+        "file": "/assets/sprites/zelda/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/zelda/q.png",
+        "file": "/assets/sprites/zelda/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/zelda/r.png",
+        "file": "/assets/sprites/zelda/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/zelda/b.png",
+        "file": "/assets/sprites/zelda/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/zelda/n.png",
+        "file": "/assets/sprites/zelda/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/zelda/p.png",
+        "file": "/assets/sprites/zelda/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -80,37 +80,37 @@
     },
     "kirby": {
       "k": {
-        "file": "/assets/sprites/kirby/k.png",
+        "file": "/assets/sprites/kirby/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/kirby/q.png",
+        "file": "/assets/sprites/kirby/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/kirby/r.png",
+        "file": "/assets/sprites/kirby/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/kirby/b.png",
+        "file": "/assets/sprites/kirby/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/kirby/n.png",
+        "file": "/assets/sprites/kirby/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/kirby/p.png",
+        "file": "/assets/sprites/kirby/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -118,37 +118,37 @@
     },
     "sonic": {
       "k": {
-        "file": "/assets/sprites/sonic/k.png",
+        "file": "/assets/sprites/sonic/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/sonic/q.png",
+        "file": "/assets/sprites/sonic/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/sonic/r.png",
+        "file": "/assets/sprites/sonic/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/sonic/b.png",
+        "file": "/assets/sprites/sonic/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/sonic/n.png",
+        "file": "/assets/sprites/sonic/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/sonic/p.png",
+        "file": "/assets/sprites/sonic/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -156,37 +156,37 @@
     },
     "pacman": {
       "k": {
-        "file": "/assets/sprites/pacman/k.png",
+        "file": "/assets/sprites/pacman/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/pacman/q.png",
+        "file": "/assets/sprites/pacman/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/pacman/r.png",
+        "file": "/assets/sprites/pacman/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/pacman/b.png",
+        "file": "/assets/sprites/pacman/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/pacman/n.png",
+        "file": "/assets/sprites/pacman/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/pacman/p.png",
+        "file": "/assets/sprites/pacman/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -194,37 +194,37 @@
     },
     "minecraft": {
       "k": {
-        "file": "/assets/sprites/minecraft/k.png",
+        "file": "/assets/sprites/minecraft/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/minecraft/q.png",
+        "file": "/assets/sprites/minecraft/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/minecraft/r.png",
+        "file": "/assets/sprites/minecraft/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/minecraft/b.png",
+        "file": "/assets/sprites/minecraft/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/minecraft/n.png",
+        "file": "/assets/sprites/minecraft/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/minecraft/p.png",
+        "file": "/assets/sprites/minecraft/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
@@ -232,37 +232,37 @@
     },
     "donkeykong": {
       "k": {
-        "file": "/assets/sprites/donkeykong/k.png",
+        "file": "/assets/sprites/donkeykong/k.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "q": {
-        "file": "/assets/sprites/donkeykong/q.png",
+        "file": "/assets/sprites/donkeykong/q.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "r": {
-        "file": "/assets/sprites/donkeykong/r.png",
+        "file": "/assets/sprites/donkeykong/r.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "b": {
-        "file": "/assets/sprites/donkeykong/b.png",
+        "file": "/assets/sprites/donkeykong/b.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "n": {
-        "file": "/assets/sprites/donkeykong/n.png",
+        "file": "/assets/sprites/donkeykong/n.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9
       },
       "p": {
-        "file": "/assets/sprites/donkeykong/p.png",
+        "file": "/assets/sprites/donkeykong/p.png?v=1796409379586",
         "w": 256,
         "h": 256,
         "anchorY": 0.9

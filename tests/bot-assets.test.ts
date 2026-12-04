@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BotController, type WorkerLike } from '../src/client/bot/BotController.ts';
@@ -94,6 +94,12 @@ describe('BOT / ASSET / BUILD Spec Verification', () => {
       expect(hashAfter).toBe(hashBefore);
 
       expect(buildManifest(dir).ok).toBe(true);
+
+      // Cache busting: every sprite URL carries ?v=<generatedAt> so phone
+      // browsers refetch sprites whose stable filename kept old content.
+      const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+      const generatedAt = manifest.generatedAt;
+      expect(manifest.sprites.mario.k.file.endsWith(`?v=${generatedAt}`)).toBe(true);
 
       unlinkSync(join(dir, 'mario/n.svg'));
       const missingRes = buildManifest(dir);

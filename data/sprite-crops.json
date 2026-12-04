@@ -1,13 +1,16 @@
 {
   "mario": {
     "k": {
-      "sheet": "SMM Mario.png",
-      "x": 3,
-      "y": 100,
-      "w": 30,
-      "h": 30,
+      "sheet": "SMW Mario.png",
+      "x": 662,
+      "y": 738,
+      "w": 28,
+      "h": 38,
       "bg": [
-        "#93bbec"
+        "#004c4c",
+        "#006464",
+        "#008484",
+        "#00a4a4"
       ]
     },
     "q": {
@@ -44,9 +47,9 @@
     },
     "p": {
       "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png",
-      "x": 11,
+      "x": 58,
       "y": 17,
-      "w": 16,
+      "w": 18,
       "h": 18,
       "bg": [
         "#009e00",
@@ -86,7 +89,8 @@
       "h": 25,
       "bg": [
         "#7c80e0"
-      ]
+      ],
+      "targetH": 180
     },
     "q": {
       "sheet": "KA Meta Knight.png",
@@ -112,13 +116,12 @@
     },
     "p": {
       "sheet": "KA Enemies.png",
-      "x": 316,
-      "y": 210,
+      "x": 95,
+      "y": 659,
       "w": 16,
       "h": 16,
       "bg": [
-        "#546eb4",
-        "#5878c8"
+        "#749cd4"
       ]
     },
     "n": {
