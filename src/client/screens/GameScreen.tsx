@@ -291,6 +291,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
   return (
     <main
       className={styles.page}
+      data-franchise={match.whiteTeam}
       style={
         {
           '--team-white': TEAMS[match.whiteTeam].themeColor,

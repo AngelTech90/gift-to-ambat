@@ -1,0 +1,65 @@
+/* T14: per-franchise board themes (light, CSS only, no images).
+ * Applied by setting data-franchise on the GameScreen root <main>:
+ * franchise = white side's team (UI-S14 default).
+ * Only custom properties are defined here, keyed by attribute selector —
+ * descendant class selectors would break under CSS Modules scoping.
+ * Consumers: Board.module.css (.square, .darkSq, .board) and
+ * GameScreen.module.css (.page backdrop). Undefined vars fall back to the
+ * global.css defaults so Lobby/History stay unaffected.
+ */
+
+[data-franchise='mario'] {
+  --board-light: #f8e8b8;
+  --board-dark: #58a848;
+  --board-frame: #7a4a10;
+  --board-backdrop: linear-gradient(#78c8f8 0 60%, #58b048 60% 100%);
+  --board-accent: #e02020;
+}
+
+[data-franchise='zelda'] {
+  --board-light: #7a7a6a;
+  --board-dark: #4a4a40;
+  --board-frame: #1e1e18;
+  --board-backdrop: linear-gradient(#1a1a22, #2a2a30);
+  --board-accent: #e8c040;
+}
+
+[data-franchise='kirby'] {
+  --board-light: #ffe6f4;
+  --board-dark: #f4b8dc;
+  --board-frame: #c05a9a;
+  --board-backdrop: linear-gradient(#b8e0ff, #ffd6ee);
+  --board-accent: #ff4fa8;
+}
+
+[data-franchise='sonic'] {
+  --board-light: #e8c890;
+  --board-dark: #3a8a3a;
+  --board-frame: #1a4a9a;
+  --board-backdrop: repeating-conic-gradient(#2a6ac8 0 25%, #1a4a9a 0 50%) 0 0 / 24px 24px;
+  --board-accent: #f0c020;
+}
+
+[data-franchise='pacman'] {
+  --board-light: #1a1aa0;
+  --board-dark: #0c0c50;
+  --board-frame: #2a2ad0;
+  --board-backdrop: #000000;
+  --board-accent: #ffd800;
+}
+
+[data-franchise='minecraft'] {
+  --board-light: #7cb342;
+  --board-dark: #8b5a2b;
+  --board-frame: #4a3018;
+  --board-backdrop: linear-gradient(#8ccce8 0 45%, #6a4a2a 45% 100%);
+  --board-accent: #55c06a;
+}
+
+[data-franchise='donkeykong'] {
+  --board-light: #c8a050;
+  --board-dark: #5a7a2a;
+  --board-frame: #3a2010;
+  --board-backdrop: linear-gradient(#2a6a40, #1a4a28);
+  --board-accent: #f0c000;
+}

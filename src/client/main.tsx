@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/global.css';
+import './styles/board-themes.css';
 import { App } from './App.tsx';
 
 const root = document.getElementById('root');

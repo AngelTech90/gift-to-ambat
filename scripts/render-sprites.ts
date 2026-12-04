@@ -30,12 +30,12 @@ async function main() {
     target: 'browser',
     format: 'iife',
     minify: false,
-    outfile: BUNDLE,
   });
   if (!res.success) {
     for (const log of res.logs) console.error(log);
     process.exit(4);
   }
+  await Bun.write(BUNDLE, res.outputs[0]!);
 
   // 2. Emit the Python driver that loads the bundle in Chromium and renders every slot.
   const slots = [] as Array<{ team: TeamId; piece: PieceType; colorHex: string; glbBase64: string | null }>;

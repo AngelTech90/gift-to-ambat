@@ -18,7 +18,7 @@ New specs (2D sprite direction): `/home/goldentiger/gift-to-ambat/new-specs/{SOU
 - T11 [S5]: Download sheets from Spriters Resource via user's Chrome CDP (scripts/sr-fetch.py) — 14 sheets fetched into assets/ (see assets/ dir). DONE.
 - T12 [S5]: Verify each crop in data/sprite-crops.json against the sheet and fix coordinates. IN PROGRESS — see Handoff Notes.
 - T13 [S5]: Remaining 11 gap slots (Impa, Adeleine, Rick, Amy, Chao, Rambi, Alex, Iron Golem, Villager, Horse, Creeper) keep 3D procedural renders until sheets found. PENDING.
-- T14 [S5]: Per-franchise board themes (ambient look per selected team). PENDING.
+- T14 [S5]: Per-franchise board themes (ambient look per selected team). DONE — CSS custom props keyed by data-franchise on GameScreen root (franchise = white team, UI-S14 default), sourced from external chatbot draft (claude-chatbot-files/) and adapted to real module class names. Wired: src/client/styles/board-themes.css, Board.module.css frame token, GameScreen.module.css page backdrop. Tests: ui.test.ts T14 wiring check (RED->GREEN), 41/41 suite, typecheck clean (incl. pre-existing render-sprites.ts outfile fix), build:client ok.
 - T15 [S5]: Rebuild main.css + redeploy after all sprites finalized. PENDING.
 
 ## Handoff Notes (where we left off)
@@ -43,3 +43,4 @@ New specs (2D sprite direction): `/home/goldentiger/gift-to-ambat/new-specs/{SOU
 - L7: Spriters Resource blocked by Cloudflare for all automated clients (curl, headless chromium, headed firefox). User offered Chrome CDP — worked immediately. 14 sheets downloaded.
 - L8: Import pipeline processes crops via flood-fill bg removal + nearest-neighbor upscale. Mario/k verified pixel-perfect. Remaining crops need coordinate verification (many were mapped from downscaled overviews — wrong).
 - L9 (current): User stopped the session during Waddle Dee hunt. State saved in this document.
+- L10: T12 resumed and mostly finished: kirby p/k/q/r, mario b/n/r, pacman x6, dk/b+k verified pixel-correct; contact sheet (sprite-contact-sheet.png) audited by external chatbot which flagged mario/q bg box, sonic/k label bar, pacman/k closed mouth — all three fixed (commit a840f0b). T14 wired from chatbot draft and verified (tests + typecheck + build). T12 remaining: dk/p, dk/r fragments; minecraft/k, sonic/b, zelda/q crops. sheets-for-chatbot.zip prepared for handoff.

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
 import {
   boardOrientation,
@@ -173,5 +174,33 @@ describe('UI Spec Verification', () => {
         expect(def.pieces[p].name.trim().length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('T14: per-franchise board themes', () => {
+  test('wires data-franchise from white team and covers every team', () => {
+    const screen = readFileSync(
+      new URL('../src/client/screens/GameScreen.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(screen).toContain('data-franchise={match.whiteTeam}');
+
+    const themes = readFileSync(
+      new URL('../src/client/styles/board-themes.css', import.meta.url),
+      'utf8',
+    );
+    for (const id of Object.keys(TEAMS)) {
+      expect(themes).toContain(`[data-franchise='${id}']`);
+    }
+    expect(themes).toContain('--board-light');
+    expect(themes).toContain('--board-dark');
+    expect(themes).toContain('--board-frame');
+    expect(themes).toContain('--board-backdrop');
+
+    const board = readFileSync(
+      new URL('../src/client/components/Board.module.css', import.meta.url),
+      'utf8',
+    );
+    expect(board).toContain('var(--board-frame');
   });
 });
