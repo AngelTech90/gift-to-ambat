@@ -62,7 +62,15 @@ def main() -> int:
             print(f'rect outside sheet: {(x, y, w, h)}', file=sys.stderr)
             return 4
         arr = np.array(sheet.crop((x, y, x + w, y + h))).copy()
-        knock_out_background(arr, bgs)
+        if spec.get('key'):
+            # Global chroma-key: clear every pixel close to a bg colour, not
+            # just border-connected ones. For hollow sprites where the
+            # background shows through the silhouette.
+            for b in bgs:
+                dist = np.abs(arr[:, :, :3].astype(int) - np.array(b)).sum(axis=2)
+                arr[dist <= spec.get('tol', 40), 3] = 0
+        else:
+            knock_out_background(arr, bgs)
         crops.append(arr)
 
     # Trim each frame to its own content, then place in a common cell (bottom-centred).
@@ -72,6 +80,9 @@ def main() -> int:
         boxes.append((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1) if len(xs) else (0, 0, 1, 1))
     cell_w = max(b[2] - b[0] for b in boxes)
     cell_h = max(b[3] - b[1] for b in boxes)
+    if spec.get('square'):
+        side = max(cell_w, cell_h)
+        cell_w = cell_h = side
 
     n = len(crops)
     strip = np.zeros((cell_h, cell_w * n, 4), dtype=np.uint8)

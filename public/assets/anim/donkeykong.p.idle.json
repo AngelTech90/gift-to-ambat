@@ -1,0 +1,8 @@
+{
+  "file": "/assets/anim/donkeykong.p.idle.png",
+  "frames": 3,
+  "frameW": 256,
+  "frameH": 256,
+  "fps": 8,
+  "loop": true
+}

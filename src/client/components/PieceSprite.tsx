@@ -119,7 +119,7 @@ export function PieceSprite({
     >
       <div className={`ps-slot${captured ? ' ps-captured' : ''}`} style={slotStyle}>
         <div key={hopKey} className={enter && !isReducedMotion ? 'ps-hop' : undefined}>
-          <div key={layerKey} className={actionClass || undefined}>
+          <div key={layerKey} className={`ps-action${actionClass ? ` ${actionClass}` : ''}`}>
             {frameStyle ? (
               <div
                 className={`ps-frames${variant === 'dark' ? ` ${styles.dark}` : ''}`}

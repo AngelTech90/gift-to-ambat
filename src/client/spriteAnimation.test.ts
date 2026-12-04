@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   frameAt,
   resolveStrip,
@@ -93,13 +94,42 @@ describe('stripFluidStyle (app variant, square-cell strips)', () => {
 });
 
 describe('animSets', () => {
-  test('builtin strips validate and only cover pieces with real strips', () => {
+  test('builtin strips validate and cover every sliced piece', () => {
     const sets = builtinAnimSets();
-    expect(sets.donkeykong?.r?.idle.file).toBe('/assets/anim/donkeykong.r.idle.png');
+    // Mario team is fully animated (all 6 pieces).
+    for (const p of ['k', 'q', 'r', 'b', 'n', 'p'] as const) {
+      expect(sets.mario?.[p]?.idle.file).toBe(`/assets/anim/mario.${p}.idle.png`);
+    }
     expect(sets.donkeykong?.r?.idle.frames).toBe(10);
-    expect(sets.sonic?.b?.idle.file).toBe('/assets/anim/sonic.b.walk.png');
+    expect(sets.donkeykong?.k?.idle.frames).toBe(4);
     expect(sets.sonic?.b?.idle.frames).toBe(5);
-    expect(sets.mario).toBeUndefined();
+    expect(sets.sonic?.k?.idle.frames).toBe(3);
+    expect(sets.pacman?.k?.idle.frames).toBe(4);
+    expect(sets.kirby?.k?.idle.frames).toBe(3);
+    // Teams without sliced strips stay unanimated.
+    expect(sets.zelda).toBeUndefined();
+    expect(sets.minecraft).toBeUndefined();
+  });
+
+  test('every builtin strip file exists on disk with matching frame count', () => {
+    const sets = builtinAnimSets();
+    const errors: string[] = [];
+    for (const [team, pieces] of Object.entries(sets)) {
+      for (const [piece, set] of Object.entries(pieces!)) {
+        const file = set!.idle.file.replace('/assets/', 'public/assets/');
+        if (!existsSync(file)) {
+          errors.push(`${file}: missing`);
+          continue;
+        }
+        const img = readFileSync(file);
+        // PNG width / (256 canvas) must equal the declared frame count.
+        const w = img.readUInt32BE(16);
+        if (w !== set!.idle.frames * 256) errors.push(`${file}: width ${w} != ${set!.idle.frames}*256`);
+        const meta = JSON.parse(readFileSync(file.replace('.png', '.json'), 'utf8'));
+        if (meta.frames !== set!.idle.frames || meta.fps !== set!.idle.fps) errors.push(`${file}: meta mismatch`);
+      }
+    }
+    expect(errors).toEqual([]);
   });
 
   test('loadAnimSets rejects bad entries and keeps good ones', () => {

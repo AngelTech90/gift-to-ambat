@@ -1,0 +1,8 @@
+{
+  "file": "/assets/anim/sonic.b.idle.png",
+  "frames": 5,
+  "frameW": 256,
+  "frameH": 256,
+  "fps": 10,
+  "loop": true
+}
