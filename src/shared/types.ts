@@ -9,7 +9,14 @@ export type PieceType = 'k' | 'q' | 'r' | 'b' | 'n' | 'p';
 export type PromotionPiece = 'q' | 'r' | 'b' | 'n';
 export type Square = `${'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h'}${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
 export type MatchStatus = 'active' | 'checkmate' | 'stalemate' | 'draw' | 'resigned';
-export type MatchMode = 'local' | 'bot';
+export type MatchMode = 'local' | 'bot' | 'online';
+
+/** Public identity of a registered player (never exposes secrets). */
+export interface PlayerPublicDTO {
+  id: string;
+  name: string;
+}
+
 export type BotPreset = 'easy' | 'medium' | 'hard';
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -54,6 +61,9 @@ export interface MatchDTO {
   mode: MatchMode;
   botColor: Color | null;
   botLevel: number | null;
+  /** Online duels only: the registered players bound to each color. */
+  whitePlayer?: PlayerPublicDTO | null;
+  blackPlayer?: PlayerPublicDTO | null;
   status: MatchStatus;
   winner: Color | null;
   fen: string;
@@ -72,6 +82,10 @@ export type ErrorCode =
   | 'match_over'
   | 'not_found'
   | 'method_not_allowed'
+  | 'unauthorized'
+  | 'forbidden'
+  | 'conflict'
+  | 'totp_required'
   | 'internal';
 
 export interface ApiError {

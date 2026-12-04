@@ -61,3 +61,8 @@
   height: 20px;
   object-fit: contain;
 }
+
+.playerTag {
+  color: var(--hud-team, var(--accent));
+  font-weight: 800;
+}

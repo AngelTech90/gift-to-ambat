@@ -3,6 +3,7 @@ import { networkInterfaces } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { openDb, seedTracks, validatePlaylist } from './db.ts';
 import { createFetchHandler } from './app.ts';
+import { createLiveHub, type WsData } from './live.ts';
 
 function resolveDataFile(relPath: string): string {
   const fromCwd = resolve(process.cwd(), relPath);
@@ -44,11 +45,14 @@ function main(): void {
     seedTracks(db, validated.value);
   }
 
-  const fetch = createFetchHandler(db, publicDir);
-  const server = Bun.serve({
+  const live = createLiveHub(db);
+  const handler = createFetchHandler(db, publicDir, live);
+  const server = Bun.serve<WsData>({
     port,
     hostname: '0.0.0.0',
-    fetch,
+    fetch: handler,
+    // Live WebSocket channel: authenticated, push-only for clients.
+    websocket: { ...live.websocket, idleTimeout: 96 },
   });
 
   const lanIp = getLanIp();

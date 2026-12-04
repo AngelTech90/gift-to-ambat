@@ -217,6 +217,35 @@
   flex-shrink: 0;
 }
 
+.counter {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #22c55e;
+  color: #052e12;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counterRed {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  margin-left: 0.45rem;
+  border-radius: 11px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .footerTag {
   margin: 0.25rem 0 0;
   font-size: 0.75rem;

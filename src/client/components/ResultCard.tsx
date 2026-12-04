@@ -5,7 +5,8 @@ import styles from './ResultCard.module.css';
 
 interface ResultCardProps {
   match: MatchDTO;
-  onRematch: () => void;
+  /** Online duels have no local rematch; omit to hide the button. */
+  onRematch?: () => void;
   onHome: () => void;
 }
 
@@ -27,11 +28,13 @@ export function ResultCard({ match, onRematch, onHome }: ResultCardProps) {
         <h2 className={styles.heading}>{heading}</h2>
         <p className={styles.sub}>{sub}</p>
         <div className={styles.actions}>
-          <button type="button" className={styles.btn} onClick={onRematch}>
-            Rematch
-          </button>
+          {onRematch && (
+            <button type="button" className={styles.btn} onClick={onRematch}>
+              Rematch
+            </button>
+          )}
           <button type="button" className={styles.btn} onClick={onHome}>
-            Home
+            {onRematch ? 'Home' : 'Back to menu'}
           </button>
         </div>
       </div>

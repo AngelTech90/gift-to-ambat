@@ -106,9 +106,15 @@ export function capturedPieces(moves: MoveDTO[], by: Color): PieceType[] {
   return list.sort((a, b) => PIECE_ORDER[a] - PIECE_ORDER[b]);
 }
 
-export function boardOrientation(match: MatchDTO, settings: SettingsDTO): Color {
+export function boardOrientation(match: MatchDTO, settings: SettingsDTO, myPlayerId?: string): Color {
   if (match.mode === 'bot' && match.botColor) {
     return match.botColor === 'w' ? 'b' : 'w';
+  }
+  if (match.mode === 'online') {
+    // Online duels: play from your own color when you are a participant.
+    if (myPlayerId && myPlayerId === match.blackPlayer?.id) return 'b';
+    if (myPlayerId && myPlayerId === match.whitePlayer?.id) return 'w';
+    return 'w';
   }
   if (match.mode === 'local' && settings.autoFlip) {
     const turn = match.fen.split(' ')[1];

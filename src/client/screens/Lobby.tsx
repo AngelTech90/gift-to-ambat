@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type CSSProperties } from 'react';
+import React, { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { MatchSummaryDTO, TeamId } from '../../shared/types.ts';
 import { api } from '../api.ts';
 import { builtinAnimSets, type AnimSets } from '../animSets.ts';
@@ -6,6 +6,7 @@ import { resolveStrip, stripFluidStyle, type StripSpec } from '../spriteAnimatio
 import { TEAMS } from '../teams.ts';
 import type { SpriteManifest } from '../sprites.ts';
 import { useSettings } from '../SettingsContext.tsx';
+import { useLiveEvent } from '../live/LiveProvider.tsx';
 import styles from './Lobby.module.css';
 
 interface LobbyProps {
@@ -53,18 +54,38 @@ function ParadeSprite({
 
 export function Lobby({ onNavigate }: LobbyProps) {
   const { isReducedMotion } = useSettings();
-  const [lastActive, setLastActive] = useState<MatchSummaryDTO | null>(null);
+  const [activeDuels, setActiveDuels] = useState<MatchSummaryDTO[]>([]);
+  const [unreadInbox, setUnreadInbox] = useState(0);
   const [anim] = useState<AnimSets>(() => builtinAnimSets());
   const [manifest, setManifest] = useState<SpriteManifest | null>(null);
 
-  useEffect(() => {
-    void api.listMatches(10).then((res) => {
-      if (res.ok) {
-        const active = res.value.matches.find((m) => m.status === 'active') ?? null;
-        setLastActive(active);
-      }
-    });
+  const refreshBadges = useCallback(async () => {
+    const [activeRes, inboxRes] = await Promise.all([
+      api.listMatches(20, { status: 'active', mine: true }),
+      api.getInbox(),
+    ]);
+    if (activeRes.ok) {
+      setActiveDuels(activeRes.value.matches);
+    } else if (activeRes.error.code === 'unauthorized') {
+      setActiveDuels([]);
+    }
+    if (inboxRes.ok) setUnreadInbox(inboxRes.value.unreadCount);
   }, []);
+
+  useEffect(() => {
+    void refreshBadges();
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') void refreshBadges();
+    }, 8000);
+    return () => clearInterval(t);
+  }, [refreshBadges]);
+
+  // Live nudges keep the badges honest without waiting for the next poll.
+  useLiveEvent((msg) => {
+    if (msg.type === 'inbox' || msg.type === 'match' || msg.type === 'challenge') {
+      void refreshBadges();
+    }
+  }, [refreshBadges]);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,6 +103,7 @@ export function Lobby({ onNavigate }: LobbyProps) {
   }, []);
 
   const teamIds = Object.keys(TEAMS) as TeamId[];
+  const activeCount = activeDuels.length;
 
   return (
     <main className={styles.page}>
@@ -94,7 +116,7 @@ export function Lobby({ onNavigate }: LobbyProps) {
 
       <div className={styles.header}>
         <h1 className={styles.title}>Nintendo Chess</h1>
-        <p className={styles.subtitle}>Pass &amp; Play or vs. Stockfish</p>
+        <p className={styles.subtitle}>Duel friends online, pass &amp; play, or fight Stockfish</p>
         <div className={styles.teamDots} aria-hidden="true">
           {teamIds.map((id) => (
             <span key={id} className={styles.teamDot} style={{ background: TEAMS[id].themeColor }} />
@@ -116,20 +138,23 @@ export function Lobby({ onNavigate }: LobbyProps) {
       </div>
 
       <div className={styles.actions}>
-        {lastActive && (
-          <button
-            type="button"
-            className={styles.resumeBtn}
-            onClick={() => onNavigate(`#/play/${lastActive.id}`)}
-          >
-            <span className={styles.resumePulse} aria-hidden="true" />
-            Resume: {TEAMS[lastActive.whiteTeam].name} vs {TEAMS[lastActive.blackTeam].name} (ply{' '}
-            {lastActive.ply})
-          </button>
-        )}
+        <button type="button" className={activeCount > 0 ? styles.resumeBtn : styles.secondaryBtn} onClick={() => onNavigate('#/duels')}>
+          {activeCount > 0 && <span className={styles.resumePulse} aria-hidden="true" />}
+          Active duels
+          {activeCount > 0 && <span className={styles.counter}>{activeCount}</span>}
+        </button>
 
-        <button type="button" className={styles.primaryBtn} onClick={() => onNavigate('#/teams?mode=local')}>
-          Play a friend
+        <button type="button" className={styles.primaryBtn} onClick={() => onNavigate('#/friends')}>
+          Duel a friend
+        </button>
+
+        <button type="button" className={styles.secondaryBtn} onClick={() => onNavigate('#/inbox')}>
+          Inbox
+          {unreadInbox > 0 && <span className={styles.counterRed}>{unreadInbox}</span>}
+        </button>
+
+        <button type="button" className={styles.secondaryBtn} onClick={() => onNavigate('#/teams?mode=local')}>
+          Pass &amp; play
         </button>
 
         <button type="button" className={styles.secondaryBtn} onClick={() => onNavigate('#/teams?mode=bot')}>

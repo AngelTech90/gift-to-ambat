@@ -25,6 +25,12 @@ import {
   type TrackDTO,
   type TrackId,
 } from '../shared/types.ts';
+import { apiError, jsonResponse, readJsonBody } from './http.ts';
+import { bearerToken, resolveSession } from './auth.ts';
+import { loadMatch, listMatches, summaryFromRow, type MatchRow } from './matchStore.ts';
+import { routeSocial, type SocialContext } from './social.ts';
+import type { LiveHub, WsData } from './live.ts';
+import type { ServerWebSocket } from 'bun';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SQUARE_RE = /^[a-h][1-8]$/;
@@ -46,31 +52,6 @@ const MIME_TYPES: Record<string, string> = {
   '.ico': 'image/x-icon',
 };
 
-interface MatchRow {
-  id: string;
-  white_team: TeamId;
-  black_team: TeamId;
-  mode: MatchMode;
-  bot_color: Color | null;
-  bot_level: number | null;
-  status: MatchStatus;
-  winner: Color | null;
-  fen: string;
-  ply: number;
-  created_at: number;
-  updated_at: number;
-}
-
-interface MoveRow {
-  ply: number;
-  from_sq: Square;
-  to_sq: Square;
-  promotion: PromotionPiece | null;
-  san: string;
-  captured: Exclude<'k' | 'q' | 'r' | 'b' | 'n' | 'p', 'k'> | null;
-  fen_after: string;
-}
-
 interface TrackRow {
   id: string;
   franchise: Franchise;
@@ -79,111 +60,6 @@ interface TrackRow {
   youtube_id: string | null;
   audio_file: string | null;
   favorite: number;
-}
-
-function jsonResponse(data: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      ...extraHeaders,
-    },
-  });
-}
-
-function apiError(
-  status: number,
-  code: ErrorCode,
-  error: string,
-  fields?: Record<string, string>,
-  extraHeaders?: Record<string, string>,
-): Response {
-  const body: ApiError = fields ? { error, code, fields } : { error, code };
-  return jsonResponse(body, status, extraHeaders);
-}
-
-async function readJsonBody(req: Request): Promise<{ ok: true; data: unknown } | { ok: false; res: Response }> {
-  const lenHeader = req.headers.get('content-length');
-  if (lenHeader !== null) {
-    const len = Number(lenHeader);
-    if (!Number.isFinite(len) || len > BODY_LIMIT) {
-      return { ok: false, res: apiError(400, 'bad_request', 'Request body too large') };
-    }
-  }
-
-  let text: string;
-  try {
-    const buf = await req.arrayBuffer();
-    if (buf.byteLength > BODY_LIMIT) {
-      return { ok: false, res: apiError(400, 'bad_request', 'Request body too large') };
-    }
-    text = new TextDecoder().decode(buf);
-  } catch {
-    return { ok: false, res: apiError(400, 'bad_request', 'Invalid request body') };
-  }
-
-  if (text.trim() === '') {
-    return { ok: false, res: apiError(400, 'bad_request', 'Empty JSON body') };
-  }
-
-  try {
-    const data = JSON.parse(text);
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-      return { ok: false, res: apiError(400, 'bad_request', 'Body must be a JSON object') };
-    }
-    return { ok: true, data };
-  } catch {
-    return { ok: false, res: apiError(400, 'bad_request', 'Malformed JSON') };
-  }
-}
-
-function toMatchSummary(row: MatchRow): MatchSummaryDTO {
-  return {
-    id: row.id as MatchId,
-    whiteTeam: row.white_team,
-    blackTeam: row.black_team,
-    mode: row.mode,
-    botColor: row.bot_color,
-    botLevel: row.bot_level,
-    status: row.status,
-    winner: row.winner,
-    fen: row.fen,
-    ply: row.ply,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-  };
-}
-
-function loadMatch(db: Database, id: string): MatchDTO | null {
-  const row = db
-    .query<MatchRow, [string]>(
-      `SELECT id, white_team, black_team, mode, bot_color, bot_level, status, winner, fen, ply, created_at, updated_at
-       FROM matches WHERE id = ?`,
-    )
-    .get(id);
-  if (!row) return null;
-
-  const moveRows = db
-    .query<MoveRow, [string]>(
-      `SELECT ply, from_sq, to_sq, promotion, san, captured, fen_after
-       FROM moves WHERE match_id = ? ORDER BY ply ASC`,
-    )
-    .all(id);
-
-  const moves: MoveDTO[] = moveRows.map((m) => ({
-    ply: m.ply,
-    from: m.from_sq,
-    to: m.to_sq,
-    promotion: m.promotion,
-    san: m.san,
-    captured: m.captured,
-    fenAfter: m.fen_after,
-  }));
-
-  return {
-    ...toMatchSummary(row),
-    moves,
-  };
 }
 
 function readSettings(db: Database): SettingsDTO {
@@ -229,10 +105,11 @@ function isPawnReachingLastRank(chess: Chess, from: Square, to: Square): boolean
   return (piece.color === 'w' && rank === '8') || (piece.color === 'b' && rank === '1');
 }
 
-export function createFetchHandler(db: Database, publicDir: string) {
+export function createFetchHandler(db: Database, publicDir: string, live?: LiveHub | null) {
   const resolvedPublicDir = resolve(publicDir);
+  const socialCtx: SocialContext = { db, live: live ?? null };
 
-  return async function handleFetch(req: Request): Promise<Response> {
+  return async function handleFetch(req: Request, server?: { upgrade(req: Request, options: { data: WsData }): boolean }): Promise<Response | undefined> {
     try {
       const url = new URL(req.url);
       const pathname = url.pathname;
@@ -242,8 +119,21 @@ export function createFetchHandler(db: Database, publicDir: string) {
       if (pathname.startsWith('/api/')) {
         if (pathname === '/api/v1/health') {
           if (method !== 'GET') return apiError(405, 'method_not_allowed', 'Method not allowed', undefined, { Allow: 'GET' });
-          return jsonResponse({ ok: true, schema: 1 });
+          return jsonResponse({ ok: true, schema: 3 });
         }
+
+        // Live WebSocket channel: handled by the hub (returns null when upgraded).
+        if (pathname === '/api/v1/ws' && live) {
+          if (method !== 'GET') return apiError(405, 'method_not_allowed', 'Method not allowed', undefined, { Allow: 'GET' });
+          if (!server) return apiError(500, 'internal', 'WebSocket upgrade unavailable');
+          const upgraded = live.handleUpgrade(req, server);
+          if (upgraded) return upgraded;
+          return undefined; // upgraded — Bun requires no Response here
+        }
+
+        // Identity + social routes (auth, friends, chat, inbox, challenges).
+        const social = routeSocial(socialCtx, req, pathname, method, url);
+        if (social) return await social;
 
         if (pathname === '/api/v1/matches') {
           if (method === 'GET') {
@@ -256,13 +146,38 @@ export function createFetchHandler(db: Database, publicDir: string) {
               }
               limit = parsed;
             }
-            const rows = db
-              .query<MatchRow, [number]>(
-                `SELECT id, white_team, black_team, mode, bot_color, bot_level, status, winner, fen, ply, created_at, updated_at
-                 FROM matches ORDER BY updated_at DESC LIMIT ?`,
-              )
-              .all(limit);
-            return jsonResponse({ matches: rows.map(toMatchSummary) });
+
+            const statusParam = url.searchParams.get('status');
+            let status: 'active' | 'finished' | 'all' = 'all';
+            if (statusParam === 'active' || statusParam === 'finished' || statusParam === 'all') {
+              status = statusParam;
+            } else if (statusParam !== null) {
+              return apiError(400, 'bad_request', 'Invalid status', { status: 'Must be active, finished, or all' });
+            }
+
+            const modeParam = url.searchParams.get('mode');
+            let mode: MatchMode | undefined;
+            if (modeParam === 'local' || modeParam === 'bot' || modeParam === 'online') {
+              mode = modeParam;
+            } else if (modeParam !== null) {
+              return apiError(400, 'bad_request', 'Invalid mode', { mode: 'Must be local, bot, or online' });
+            }
+
+            let minePlayerId: string | undefined;
+            if (url.searchParams.get('mine') === '1') {
+              const token = bearerToken(req);
+              const session = token ? resolveSession(db, token) : null;
+              if (!session) {
+                return apiError(401, 'unauthorized', 'Sign in required for mine=1');
+              }
+              minePlayerId = session.playerId;
+            }
+
+            const filter: Parameters<typeof listMatches>[1] = { status, limit };
+            if (mode) filter.mode = mode;
+            if (minePlayerId) filter.minePlayerId = minePlayerId;
+
+            return jsonResponse({ matches: listMatches(db, filter) });
           }
 
           if (method === 'POST') {
@@ -352,14 +267,35 @@ export function createFetchHandler(db: Database, publicDir: string) {
           const promotion = (body.promotion ?? null) as PromotionPiece | null;
           const expectedPly = body.expectedPly as number;
 
+          // Online duels: the session must belong to the side to move.
+          // Local/bot play stays unauthenticated, exactly as before.
+          const callerSession = bearerToken(req) ? resolveSession(db, bearerToken(req)!) : null;
+
           const txResult = db
             .transaction((): { ok: true; match: MatchDTO; move: MoveDTO } | { ok: false; status: number; code: ErrorCode; message: string } => {
               const row = db
-                .query<{ status: MatchStatus; ply: number }, [string]>('SELECT status, ply FROM matches WHERE id = ?')
+                .query<{ mode: MatchMode; status: MatchStatus; ply: number; white_player: string | null; black_player: string | null }, [string]>(
+                  'SELECT mode, status, ply, white_player, black_player FROM matches WHERE id = ?',
+                )
                 .get(id);
               if (!row) return { ok: false, status: 404, code: 'not_found', message: 'Match not found' };
               if (row.status !== 'active') return { ok: false, status: 409, code: 'match_over', message: 'Match is already over' };
               if (row.ply !== expectedPly) return { ok: false, status: 409, code: 'stale_ply', message: 'Stale ply' };
+
+              if (row.mode === 'online') {
+                if (!callerSession) {
+                  return { ok: false, status: 401, code: 'unauthorized', message: 'Sign in to play this duel' };
+                }
+                const myColor: Color | null =
+                  row.white_player === callerSession.playerId ? 'w' : row.black_player === callerSession.playerId ? 'b' : null;
+                if (!myColor) {
+                  return { ok: false, status: 403, code: 'forbidden', message: 'You are not a player in this duel' };
+                }
+                const turnColor: Color = row.ply % 2 === 0 ? 'w' : 'b';
+                if (myColor !== turnColor) {
+                  return { ok: false, status: 403, code: 'forbidden', message: 'Not your turn' };
+                }
+              }
 
               const prevMoves = db
                 .query<{ from_sq: Square; to_sq: Square; promotion: PromotionPiece | null }, [string]>(
@@ -429,6 +365,16 @@ export function createFetchHandler(db: Database, publicDir: string) {
           if (!txResult.ok) {
             return apiError(txResult.status, txResult.code, txResult.message);
           }
+
+          // Push the committed state to both duel players over the live channel.
+          if (live && txResult.match.mode === 'online') {
+            const whiteId = txResult.match.whitePlayer?.id;
+            const blackId = txResult.match.blackPlayer?.id;
+            for (const pid of [whiteId, blackId]) {
+              if (pid) live.publish(pid, { type: 'match', match: txResult.match });
+            }
+          }
+
           return jsonResponse({ match: txResult.match, move: txResult.move }, 200);
         }
 
@@ -446,6 +392,34 @@ export function createFetchHandler(db: Database, publicDir: string) {
           }
 
           const winner: Color = body.color === 'w' ? 'b' : 'w';
+
+          // Online duels: only the session owner of that color may resign.
+          const resignSession = bearerToken(req) ? resolveSession(db, bearerToken(req)!) : null;
+
+          const rowForAuth = db
+            .query<{ mode: MatchMode; white_player: string | null; black_player: string | null }, [string]>(
+              'SELECT mode, white_player, black_player FROM matches WHERE id = ?',
+            )
+            .get(id);
+          if (!rowForAuth) return apiError(404, 'not_found', 'Match not found');
+          if (rowForAuth.mode === 'online') {
+            if (!resignSession) {
+              return apiError(401, 'unauthorized', 'Sign in to resign this duel');
+            }
+            const myColor: Color | null =
+              rowForAuth.white_player === resignSession.playerId
+                ? 'w'
+                : rowForAuth.black_player === resignSession.playerId
+                  ? 'b'
+                  : null;
+            if (!myColor) {
+              return apiError(403, 'forbidden', 'You are not a player in this duel');
+            }
+            if (body.color !== myColor) {
+              return apiError(403, 'forbidden', 'You can only resign your own color');
+            }
+          }
+
           const txResult = db
             .transaction((): { ok: true; match: MatchDTO } | { ok: false; status: number; code: ErrorCode; message: string } => {
               const row = db.query<{ status: MatchStatus }, [string]>('SELECT status FROM matches WHERE id = ?').get(id);
@@ -465,6 +439,15 @@ export function createFetchHandler(db: Database, publicDir: string) {
           if (!txResult.ok) {
             return apiError(txResult.status, txResult.code, txResult.message);
           }
+
+          if (live && txResult.match.mode === 'online') {
+            const whiteId = txResult.match.whitePlayer?.id;
+            const blackId = txResult.match.blackPlayer?.id;
+            for (const pid of [whiteId, blackId]) {
+              if (pid) live.publish(pid, { type: 'match', match: txResult.match });
+            }
+          }
+
           return jsonResponse(txResult.match, 200);
         }
 
@@ -682,7 +665,8 @@ export function createFetchHandler(db: Database, publicDir: string) {
           'Cache-Control': 'no-store',
         },
       });
-    } catch {
+    } catch (err) {
+      console.error('[api] internal error on', req.method, new URL(req.url).pathname, err);
       return apiError(500, 'internal', 'Internal error');
     }
   };

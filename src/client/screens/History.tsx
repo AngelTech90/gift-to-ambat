@@ -2,22 +2,38 @@ import React, { useEffect, useState } from 'react';
 import type { MatchSummaryDTO } from '../../shared/types.ts';
 import { api } from '../api.ts';
 import { TEAMS } from '../teams.ts';
+import { useIdentity } from '../live/IdentityContext.tsx';
 import styles from './History.module.css';
 
 interface HistoryProps {
   onNavigate: (hash: string) => void;
 }
 
+/**
+ * History shows finished games only (duels and bot games). Games still in
+ * progress live on the "Active duels" screen, not here.
+ */
 export function History({ onNavigate }: HistoryProps) {
+  const { auth } = useIdentity();
   const [matches, setMatches] = useState<MatchSummaryDTO[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    void api.listMatches(20).then((res) => {
+    void api.listMatches(30, { status: 'finished' }).then((res) => {
       if (res.ok) setMatches(res.value.matches);
       setLoading(false);
     });
   }, []);
+
+  const labelFor = (m: MatchSummaryDTO): string => {
+    if (m.mode === 'bot') return `Bot (lvl ${m.botLevel ?? '?'})`;
+    if (m.mode === 'online' && auth) {
+      const opponent =
+        m.whitePlayer?.id === auth.player.id ? m.blackPlayer?.name : m.whitePlayer?.name;
+      return `Duel vs ${opponent ?? 'friend'}`;
+    }
+    return 'Pass & Play';
+  };
 
   return (
     <main className={styles.page}>
@@ -25,11 +41,11 @@ export function History({ onNavigate }: HistoryProps) {
         <button type="button" className={styles.backBtn} onClick={() => onNavigate('#/')}>
           ← Back
         </button>
-        <h1 className={styles.heading}>Match History</h1>
+        <h1 className={styles.heading}>History</h1>
       </div>
 
       {loading && <p className={styles.empty}>Loading…</p>}
-      {!loading && matches.length === 0 && <p className={styles.empty}>No matches played yet.</p>}
+      {!loading && matches.length === 0 && <p className={styles.empty}>No finished games yet.</p>}
 
       <div className={styles.list}>
         {matches.map((m) => (
@@ -44,10 +60,13 @@ export function History({ onNavigate }: HistoryProps) {
                 <strong>{TEAMS[m.whiteTeam].name}</strong> vs <strong>{TEAMS[m.blackTeam].name}</strong>
               </div>
               <div className={styles.meta}>
-                {m.mode === 'bot' ? `Bot (lvl ${m.botLevel})` : 'Local'} · {m.ply} ply · {m.status}
+                {labelFor(m)} · {m.ply} ply ·{' '}
+                {m.winner
+                  ? `${m.winner === 'w' ? TEAMS[m.whiteTeam].name : TEAMS[m.blackTeam].name} wins (${m.status})`
+                  : m.status}
               </div>
             </div>
-            <span>{m.status === 'active' ? 'Resume →' : 'View →'}</span>
+            <span>View →</span>
           </button>
         ))}
       </div>

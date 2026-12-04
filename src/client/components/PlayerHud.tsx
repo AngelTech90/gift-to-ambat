@@ -11,6 +11,8 @@ interface PlayerHudProps {
   captured: PieceType[];
   isTurn: boolean;
   mirrored: boolean;
+  /** Online duels: the registered player name for this color. */
+  playerName?: string | null;
   manifest: SpriteManifest | null;
 }
 
@@ -21,6 +23,7 @@ export function PlayerHud({
   captured,
   isTurn,
   mirrored,
+  playerName,
   manifest,
 }: PlayerHudProps) {
   const def = TEAMS[team];
@@ -36,6 +39,7 @@ export function PlayerHud({
         <img src={kingSrc} alt={def.name} className={styles.avatar} draggable={false} />
         <span className={styles.name}>
           {def.name} ({color === 'w' ? 'White' : 'Black'})
+          {playerName ? <span className={styles.playerTag}> · {playerName}</span> : null}
         </span>
       </div>
       <div className={styles.captured} aria-label="Captured pieces">

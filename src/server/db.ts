@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { FRANCHISES, type Franchise } from '../shared/types.ts';
 
-export const LATEST_SCHEMA_VERSION = 2;
+export const LATEST_SCHEMA_VERSION = 3;
 
 export const MIGRATION_V1_SQL = `
 CREATE TABLE matches (
@@ -76,6 +76,109 @@ DROP TABLE tracks;
 ALTER TABLE tracks_v2 RENAME TO tracks;
 `;
 
+/**
+ * v3 — multiplayer expansion.
+ *
+ * Rebuilds `matches` following the MIGRATION_V2_SQL pattern (foreign_keys OFF
+ * around the whole migration, see openDb): the old CHECK froze mode to
+ * local|bot, and the audit contract requires a real table rebuild to widen it
+ * to online. The rebuild copies the exact production DDL of v1 and adds:
+ *   - mode 'online'
+ *   - white_player / black_player referencing players(id)
+ *   - stricter cross-column CHECKs for all three modes
+ * Then adds the social tables: players, sessions, friendships, challenges,
+ * messages, notifications.
+ */
+export const MIGRATION_V3_SQL = `
+CREATE TABLE players (
+  id            TEXT PRIMARY KEY NOT NULL,
+  name          TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK (length(name) BETWEEN 2 AND 24),
+  password_hash TEXT NOT NULL,
+  totp_secret   TEXT,
+  totp_enabled  INTEGER NOT NULL DEFAULT 0 CHECK (totp_enabled IN (0,1)),
+  created_at    INTEGER NOT NULL,
+  last_seen_at  INTEGER NOT NULL
+);
+
+CREATE TABLE matches_v3 (
+  id            TEXT PRIMARY KEY NOT NULL,
+  white_team    TEXT NOT NULL CHECK (white_team IN ('mario','zelda','kirby','sonic','pacman','minecraft','donkeykong')),
+  black_team    TEXT NOT NULL CHECK (black_team IN ('mario','zelda','kirby','sonic','pacman','minecraft','donkeykong')),
+  mode          TEXT NOT NULL CHECK (mode IN ('local','bot','online')),
+  bot_color     TEXT CHECK (bot_color IN ('w','b')),
+  bot_level     INTEGER CHECK (bot_level BETWEEN 0 AND 20),
+  white_player  TEXT REFERENCES players(id) ON DELETE SET NULL,
+  black_player  TEXT REFERENCES players(id) ON DELETE SET NULL,
+  status        TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','checkmate','stalemate','draw','resigned')),
+  winner        TEXT CHECK (winner IN ('w','b')),
+  fen           TEXT NOT NULL,
+  ply           INTEGER NOT NULL DEFAULT 0 CHECK (ply >= 0),
+  created_at    INTEGER NOT NULL,
+  updated_at    INTEGER NOT NULL,
+  CHECK ((mode = 'bot' AND bot_color IS NOT NULL AND bot_level IS NOT NULL AND white_player IS NULL AND black_player IS NULL) OR
+         (mode = 'online' AND white_player IS NOT NULL AND black_player IS NOT NULL AND bot_color IS NULL AND bot_level IS NULL) OR
+         (mode = 'local' AND bot_color IS NULL AND bot_level IS NULL AND white_player IS NULL AND black_player IS NULL)),
+  CHECK ((status IN ('checkmate','resigned') AND winner IS NOT NULL) OR
+         (status NOT IN ('checkmate','resigned') AND winner IS NULL))
+);
+INSERT INTO matches_v3 (id, white_team, black_team, mode, bot_color, bot_level, white_player, black_player, status, winner, fen, ply, created_at, updated_at)
+  SELECT id, white_team, black_team, mode, bot_color, bot_level, NULL, NULL, status, winner, fen, ply, created_at, updated_at FROM matches;
+DROP TABLE matches;
+ALTER TABLE matches_v3 RENAME TO matches;
+CREATE INDEX idx_matches_updated ON matches (updated_at DESC);
+
+CREATE TABLE sessions (
+  token      TEXT PRIMARY KEY NOT NULL,
+  player_id  TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX idx_sessions_player ON sessions (player_id);
+
+CREATE TABLE friendships (
+  id           TEXT PRIMARY KEY NOT NULL,
+  requester_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  addressee_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  status       TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','accepted')),
+  created_at   INTEGER NOT NULL,
+  responded_at INTEGER,
+  CHECK (requester_id <> addressee_id)
+);
+CREATE UNIQUE INDEX idx_friendships_pair ON friendships (requester_id, addressee_id);
+
+CREATE TABLE challenges (
+  id         TEXT PRIMARY KEY NOT NULL,
+  from_id    TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  to_id      TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  status     TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','accepted','declined')),
+  match_id   TEXT REFERENCES matches(id) ON DELETE SET NULL,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX idx_challenges_to ON challenges (to_id, status);
+
+CREATE TABLE messages (
+  id           TEXT PRIMARY KEY NOT NULL,
+  sender_id    TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  recipient_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  body         TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 1000),
+  challenge_id TEXT REFERENCES challenges(id) ON DELETE SET NULL,
+  created_at   INTEGER NOT NULL,
+  read_at      INTEGER
+);
+CREATE INDEX idx_messages_pair ON messages (sender_id, recipient_id, created_at);
+
+CREATE TABLE notifications (
+  id         TEXT PRIMARY KEY NOT NULL,
+  player_id  TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL CHECK (kind IN ('friend_request','duel_challenge')),
+  payload    TEXT NOT NULL DEFAULT '{}',
+  ref_id     TEXT,
+  created_at INTEGER NOT NULL,
+  read_at    INTEGER
+);
+CREATE INDEX idx_notifications_player ON notifications (player_id, created_at DESC);
+`;
+
 
 export function migrate(db: Database): void {
   const row = db.query<{ user_version: number }, []>('PRAGMA user_version').get();
@@ -103,6 +206,18 @@ export function migrate(db: Database): void {
       db.exec('PRAGMA user_version = 2;');
     });
     runV2.immediate();
+  }
+
+  if (currentVersion < 3) {
+    // Multiplayer expansion: widen the matches mode CHECK to 'online' (table
+    // rebuild, same safe pattern as v2) and create the identity/social tables
+    // (players, sessions, friendships, challenges, messages, notifications).
+    // Existing local/bot matches are preserved with NULL player bindings.
+    const runV3 = db.transaction(() => {
+      db.exec(MIGRATION_V3_SQL);
+      db.exec('PRAGMA user_version = 3;');
+    });
+    runV3.immediate();
   }
 }
 

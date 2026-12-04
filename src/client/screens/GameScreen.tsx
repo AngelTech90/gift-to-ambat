@@ -18,6 +18,8 @@ import { ResultCard } from '../components/ResultCard.tsx';
 import { builtinAnimSets } from '../animSets.ts';
 import { gameReducer, initialGameUiState } from '../gameReducer.ts';
 import { useSettings } from '../SettingsContext.tsx';
+import { useIdentity } from '../live/IdentityContext.tsx';
+import { useLive, useLiveEvent } from '../live/LiveProvider.tsx';
 import { BUILD_ID } from '../buildId.ts';
 import type { ManifestFile, SpriteManifest } from '../sprites.ts';
 import { TEAMS } from '../teams.ts';
@@ -30,7 +32,11 @@ interface GameScreenProps {
 
 export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
   const { settings, updateSettings, isReducedMotion } = useSettings();
+  const { auth } = useIdentity();
+  const { status: liveStatus } = useLive();
   const [state, dispatch] = useReducer(gameReducer, initialGameUiState);
+  const stateRef = useRef(state);
+  stateRef.current = state;
   const [manifest, setManifest] = useState<SpriteManifest | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const botRef = useRef<BotController | null>(null);
@@ -56,12 +62,61 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
     dispatch({
       type: 'loaded',
       match: res.value,
-      orientation: boardOrientation(res.value, settings),
+      orientation: boardOrientation(res.value, settings, auth?.player.id),
     });
-  }, [matchId, settings]);
+  }, [matchId, settings, auth?.player.id]);
 
   useEffect(() => {
     void reloadMatch();
+  }, [reloadMatch]);
+
+  // Online duels: apply live snapshots pushed by the WebSocket. Server state
+  // is the single source of truth; one ply ahead is animated as a move.
+  useLiveEvent(
+    (msg) => {
+      if (msg.type !== 'match' || msg.match.id !== matchId) return;
+      const current = stateRef.current.match;
+      if (!current) {
+        dispatch({ type: 'loaded', match: msg.match, orientation: boardOrientation(msg.match, settings, auth?.player.id) });
+        return;
+      }
+      if (msg.match.updatedAt === current.updatedAt) return;
+      const lastMove = msg.match.moves[msg.match.moves.length - 1] ?? null;
+      if (lastMove && msg.match.ply === current.ply + 1) {
+        dispatch({
+          type: 'moveApplied',
+          match: msg.match,
+          move: lastMove,
+          orientation: boardOrientation(msg.match, settings, auth?.player.id),
+        });
+      } else {
+        dispatch({ type: 'loaded', match: msg.match, orientation: boardOrientation(msg.match, settings, auth?.player.id) });
+      }
+    },
+    [matchId, settings, auth?.player.id],
+  );
+
+  // Fallback sync: when the live socket is down (or while it reconnects), a
+  // light poll keeps online duels moving. Local/bot play never polls.
+  const matchModeRef = useRef<'local' | 'bot' | 'online' | null>(null);
+  useEffect(() => {
+    matchModeRef.current = state.match?.mode ?? null;
+  }, [state.match]);
+  useEffect(() => {
+    if (matchModeRef.current !== 'online') return;
+    if (liveStatus === 'online') return;
+    const t = setInterval(() => {
+      if (document.visibilityState === 'visible') void reloadMatch();
+    }, 3500);
+    return () => clearInterval(t);
+  }, [liveStatus, reloadMatch]);
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void reloadMatch();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, [reloadMatch]);
 
   // Consume animQueue sequentially
@@ -195,9 +250,21 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
   const turn = match ? turnFromFen(match.fen) : 'w';
   const animating = state.animQueue.length > 0;
 
+  // Online duel identity: which color does the signed-in player own?
+  const myColor: Color | null =
+    match?.mode === 'online'
+      ? match.whitePlayer?.id === auth?.player.id
+        ? 'w'
+        : match.blackPlayer?.id === auth?.player.id
+          ? 'b'
+          : null
+      : null;
+  const iCanMove = match?.mode !== 'online' || (myColor !== null && turn === myColor);
+
   const handleSquare = (sq: Square) => {
     if (!match || match.status !== 'active' || state.busy || animating) return;
     if (match.mode === 'bot' && match.botColor === turn) return;
+    if (!iCanMove) return;
 
     const chess = new Chess(match.fen);
     const piece = chess.get(sq as ChessJsSquare);
@@ -227,6 +294,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
   const handleDrop = (from: Square, to: Square) => {
     if (!match || match.status !== 'active' || state.busy || animating) return;
     if (match.mode === 'bot' && match.botColor === turn) return;
+    if (!iCanMove) return;
 
     const chess = new Chess(match.fen);
     const legal = chess.moves({ square: from as ChessJsSquare, verbose: true });
@@ -241,14 +309,15 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
 
   const handleResign = async () => {
     if (!match || match.status !== 'active') return;
-    const res = await api.resignMatch(match.id, turn);
+    if (match.mode === 'online' && !myColor) return;
+    const res = await api.resignMatch(match.id, match.mode === 'online' ? (myColor as Color) : turn);
     if (res.ok) {
       dispatch({ type: 'loaded', match: res.value });
     }
   };
 
   const handleRematch = async () => {
-    if (!match) return;
+    if (!match || match.mode === 'online') return;
     const res = await api.createMatch(
       match.mode === 'bot'
         ? {
@@ -316,7 +385,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
         <button type="button" className={styles.ctrlBtn} onClick={() => dispatch({ type: 'flip' })}>
           Flip
         </button>
-        {match.status === 'active' && (
+        {match.status === 'active' && (match.mode !== 'online' || myColor !== null) && (
           <button type="button" className={styles.ctrlBtn} onClick={() => void handleResign()}>
             Resign
           </button>
@@ -330,6 +399,11 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
         captured={capturedPieces(match.moves, topColor)}
         isTurn={match.status === 'active' && turn === topColor}
         mirrored={match.mode === 'local' && settings.mirrorOpponentHud}
+        playerName={
+          match.mode === 'online'
+            ? (topColor === 'w' ? match.whitePlayer?.name : match.blackPlayer?.name) ?? null
+            : null
+        }
         manifest={manifest}
       />
 
@@ -353,9 +427,23 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
         />
 
         {showResultCard && (
-          <ResultCard match={match} onRematch={() => void handleRematch()} onHome={() => onNavigate('#/')} />
+          <ResultCard
+            match={match}
+            {...(match.mode === 'online' ? {} : { onRematch: () => void handleRematch() })}
+            onHome={() => onNavigate('#/')}
+          />
         )}
       </div>
+
+      {match.mode === 'online' && match.status === 'active' && (
+        <p className={styles.turnNote} role="status">
+          {!iCanMove
+            ? `Waiting for ${(turn === 'w' ? match.whitePlayer?.name : match.blackPlayer?.name) ?? 'opponent'}…`
+            : liveStatus === 'online'
+              ? 'Live — your move'
+              : 'Reconnecting… your move'}
+        </p>
+      )}
 
       <PlayerHud
         color={bottomColor}
@@ -364,6 +452,11 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
         captured={capturedPieces(match.moves, bottomColor)}
         isTurn={match.status === 'active' && turn === bottomColor}
         mirrored={false}
+        playerName={
+          match.mode === 'online'
+            ? (bottomColor === 'w' ? match.whitePlayer?.name : match.blackPlayer?.name) ?? null
+            : null
+        }
         manifest={manifest}
       />
 
