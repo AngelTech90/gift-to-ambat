@@ -1,7 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { Color, PieceType, Square, TeamId } from '../../shared/types.ts';
 import { getBoardCells, type AnimEvent } from '../chessLogic.ts';
 import type { SpriteManifest } from '../sprites.ts';
+import type { AnimSets } from '../animSets.ts';
 import { TEAMS } from '../teams.ts';
 import { PieceSprite } from './PieceSprite.tsx';
 import styles from './Board.module.css';
@@ -19,9 +20,26 @@ interface BoardProps {
   isDraw: boolean;
   isReducedMotion: boolean;
   manifest: SpriteManifest | null;
+  animSets: AnimSets;
   onSquare: (sq: Square) => void;
   onDrop: (from: Square, to: Square) => void;
 }
+
+/** Display-space column/row (0..7) of a square for the given orientation. */
+function displayPos(sq: Square, orientation: Color): { col: number; row: number } {
+  const file = sq.charCodeAt(0) - 97;
+  const rank = Number(sq[1]) - 1;
+  return orientation === 'w' ? { col: file, row: 7 - rank } : { col: 7 - file, row: rank };
+}
+
+interface CaptureGhost {
+  square: Square;
+  team: TeamId;
+  piece: PieceType;
+  color: Color;
+}
+
+const GHOST_MS = 800;
 
 const PIECE_ROLE: Record<PieceType, string> = {
   k: 'king',
@@ -58,6 +76,7 @@ export function Board({
   isDraw,
   isReducedMotion,
   manifest,
+  animSets,
   onSquare,
   onDrop,
 }: BoardProps) {
@@ -68,6 +87,31 @@ export function Board({
   const boardRef = useRef<HTMLDivElement>(null);
 
   const isMirror = whiteTeam === blackTeam;
+
+  // Event counter: changes on every board event so one-shot animations replay.
+  const [eventId, setEventId] = useState(0);
+  useEffect(() => {
+    setEventId((e) => e + 1);
+  }, [animEvent]);
+
+  // Capture ghost: the captured piece stays on its square, plays its death
+  // strip (or just fades) while the board already shows the mover. The timer
+  // lives in its own effect so a following animEvent cannot cancel it.
+  const [ghost, setGhost] = useState<CaptureGhost | null>(null);
+  useEffect(() => {
+    if (animEvent?.kind !== 'capture' || isReducedMotion) return;
+    setGhost({
+      square: animEvent.to,
+      team: animEvent.capturedColor === 'w' ? whiteTeam : blackTeam,
+      piece: animEvent.captured,
+      color: animEvent.capturedColor,
+    });
+  }, [animEvent, isReducedMotion, whiteTeam, blackTeam]);
+  useEffect(() => {
+    if (!ghost) return undefined;
+    const t = setTimeout(() => setGhost(null), GHOST_MS);
+    return () => clearTimeout(t);
+  }, [ghost]);
 
   const squareFromPoint = (clientX: number, clientY: number): Square | null => {
     const el = document.elementFromPoint(clientX, clientY);
@@ -129,6 +173,23 @@ export function Board({
             ? `${square}, ${piece.color === 'w' ? 'White' : 'Black'} ${charName} (${PIECE_ROLE[piece.type]})`
             : `${square}, empty`;
 
+          // Move animation: the arriving piece glides in from its origin square
+          // and lunges; the piece left in check shakes.
+          const isArrival =
+            !isReducedMotion &&
+            (animEvent?.kind === 'move' || animEvent?.kind === 'capture') &&
+            animEvent.to === square;
+          let enter = null;
+          let action: 'attack' | 'hurt' | null = null;
+          if (isArrival && animEvent) {
+            const from = displayPos(animEvent.from, orientation);
+            const to = displayPos(animEvent.to, orientation);
+            enter = { dx: from.col - to.col, dy: from.row - to.row };
+            action = 'attack';
+          } else if (!isReducedMotion && checkSquare === square) {
+            action = 'hurt';
+          }
+
           const showBurst = animEvent?.kind === 'capture' && animEvent.to === square && !isReducedMotion;
           const isWinnerKing =
             animEvent?.kind === 'mate' && piece?.type === 'k' && piece.color === animEvent.winner && !isReducedMotion;
@@ -156,6 +217,20 @@ export function Board({
               onPointerDown={(e) => handlePointerDown(square, Boolean(piece), e)}
               onPointerUp={(e) => handlePointerUp(square, e)}
             >
+              {ghost && ghost.square === square && (
+                <PieceSprite
+                  key={`ghost-${eventId}`}
+                  team={ghost.team}
+                  piece={ghost.piece}
+                  color={ghost.color}
+                  variant={isMirror && ghost.color === 'b' ? 'dark' : 'normal'}
+                  manifest={manifest}
+                  anim={animSets[ghost.team]?.[ghost.piece] ?? null}
+                  eventId={eventId}
+                  captured
+                  isReducedMotion={isReducedMotion}
+                />
+              )}
               {piece && teamId && (
                 <PieceSprite
                   team={teamId}
@@ -166,6 +241,11 @@ export function Board({
                   selected={isSelected}
                   idleDelayMs={squareHash(square)}
                   className={isWinnerKing ? styles.winnerBounce : undefined}
+                  anim={animSets[teamId]?.[piece.type] ?? null}
+                  enter={enter}
+                  action={action}
+                  eventId={eventId}
+                  isReducedMotion={isReducedMotion}
                 />
               )}
               {isLegal && !piece && <span className={styles.legalDot} aria-hidden="true" />}

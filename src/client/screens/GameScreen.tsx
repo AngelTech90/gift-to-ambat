@@ -15,6 +15,7 @@ import { Board } from '../components/Board.tsx';
 import { PlayerHud } from '../components/PlayerHud.tsx';
 import { PromotionSheet } from '../components/PromotionSheet.tsx';
 import { ResultCard } from '../components/ResultCard.tsx';
+import { builtinAnimSets } from '../animSets.ts';
 import { gameReducer, initialGameUiState } from '../gameReducer.ts';
 import { useSettings } from '../SettingsContext.tsx';
 import type { ManifestFile, SpriteManifest } from '../sprites.ts';
@@ -267,6 +268,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
     }
   };
 
+  const animSets = useMemo(() => builtinAnimSets(), []);
   const checkSquare = useMemo(() => {
     if (!match || match.status !== 'active') return null;
     const chess = new Chess(match.fen);
@@ -344,6 +346,7 @@ export function GameScreen({ matchId, onNavigate }: GameScreenProps) {
           isDraw={match.status === 'draw' || match.status === 'stalemate'}
           isReducedMotion={isReducedMotion}
           manifest={manifest}
+          animSets={animSets}
           onSquare={handleSquare}
           onDrop={handleDrop}
         />
