@@ -14,12 +14,15 @@ const STRIPS: AnimSets = {
     k: { idle: { file: '/assets/anim/donkeykong.k.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 6, loop: true }, walk: { file: '/assets/anim/donkeykong.k.walk.png', frames: 5, frameW: 256, frameH: 256, fps: 8, loop: true } },
     r: { idle: { file: '/assets/anim/donkeykong.r.idle.png', frames: 10, frameW: 256, frameH: 256, fps: 8, loop: true } },
     b: { idle: { file: '/assets/anim/donkeykong.b.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 8, loop: true }, walk: { file: '/assets/anim/donkeykong.b.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 6, loop: true } },
+    n: { idle: { file: '/assets/anim/donkeykong.n.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 4, loop: true }, walk: { file: '/assets/anim/donkeykong.n.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 6, loop: true } },
     p: { idle: { file: '/assets/anim/donkeykong.p.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 8, loop: true } },
+    q: { idle: { file: '/assets/anim/donkeykong.q.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 4, loop: true } },
   },
   kirby: {
     k: { idle: { file: '/assets/anim/kirby.k.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 6, loop: true }, walk: { file: '/assets/anim/kirby.k.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 8, loop: true } },
     n: { idle: { file: '/assets/anim/kirby.n.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 3, loop: true }, walk: { file: '/assets/anim/kirby.n.walk.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true } },
     r: { idle: { file: '/assets/anim/kirby.r.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true } },
+    b: { idle: { file: '/assets/anim/kirby.b.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 3, loop: true } },
     p: { idle: { file: '/assets/anim/kirby.p.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true }, walk: { file: '/assets/anim/kirby.p.walk.png', frames: 2, frameW: 256, frameH: 256, fps: 6, loop: true } },
   },
   mario: {
@@ -42,6 +45,15 @@ const STRIPS: AnimSets = {
     q: { idle: { file: '/assets/anim/sonic.q.idle.png', frames: 3, frameW: 256, frameH: 256, fps: 4, loop: true }, walk: { file: '/assets/anim/sonic.q.walk.png', frames: 3, frameW: 256, frameH: 256, fps: 8, loop: true } },
     r: { idle: { file: '/assets/anim/sonic.r.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 4, loop: true } },
     b: { idle: { file: '/assets/anim/sonic.b.idle.png', frames: 5, frameW: 256, frameH: 256, fps: 10, loop: true }, walk: { file: '/assets/anim/sonic.b.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 8, loop: true } },
+    n: { idle: { file: '/assets/anim/sonic.n.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 5, loop: true }, walk: { file: '/assets/anim/sonic.n.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 8, loop: true } },
+    p: { idle: { file: '/assets/anim/sonic.p.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 4, loop: true }, walk: { file: '/assets/anim/sonic.p.walk.png', frames: 3, frameW: 256, frameH: 256, fps: 7, loop: true } },
+  },
+  zelda: {
+    k: { idle: { file: '/assets/anim/zelda.k.idle.png', frames: 2, frameW: 256, frameH: 256, fps: 3, loop: true }, walk: { file: '/assets/anim/zelda.k.walk.png', frames: 4, frameW: 256, frameH: 256, fps: 8, loop: true } },
+    r: { idle: { file: '/assets/anim/zelda.r.idle.png', frames: 5, frameW: 256, frameH: 256, fps: 4, loop: true } },
+    b: { idle: { file: '/assets/anim/zelda.b.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 4, loop: true }, walk: { file: '/assets/anim/zelda.b.walk.png', frames: 3, frameW: 256, frameH: 256, fps: 8, loop: true } },
+    n: { idle: { file: '/assets/anim/zelda.n.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 4, loop: true } },
+    p: { idle: { file: '/assets/anim/zelda.p.idle.png', frames: 4, frameW: 256, frameH: 256, fps: 4, loop: true } },
   },
 };
 

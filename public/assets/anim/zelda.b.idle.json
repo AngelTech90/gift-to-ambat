@@ -1,0 +1,8 @@
+{
+  "file": "/assets/anim/zelda.b.idle.png",
+  "frames": 4,
+  "frameW": 256,
+  "frameH": 256,
+  "fps": 4,
+  "loop": true
+}

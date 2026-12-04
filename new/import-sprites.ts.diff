@@ -1,0 +1,23 @@
+--- scripts/import-sprites.ts	2026-12-04 16:23:36.000000000 +0000
++++ /tmp/new/is.ts	2026-12-04 16:27:01.458152663 +0000
+@@ -32,8 +32,10 @@
+   y: number;
+   w: number;
+   h: number;
+-  bg?: string;
++  bg?: string | string[];
+   flipX?: boolean;
++  /** Optional per-slot override of TARGET_HEIGHT[piece] (e.g. kirby/k smaller). */
++  targetH?: number;
+ }
+ 
+ type CropMap = Partial<Record<TeamId, Partial<Record<PieceType, CropSpec>>>>;
+@@ -62,7 +64,7 @@
+         h: spec.h,
+         bg: spec.bg,
+         flipX: spec.flipX,
+-        targetH: TARGET_HEIGHT[piece],
++        targetH: spec.targetH ?? TARGET_HEIGHT[piece],
+       });
+     }
+   }

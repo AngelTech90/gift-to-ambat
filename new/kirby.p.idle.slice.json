@@ -1,0 +1,8 @@
+{
+  "sheet": "assets/KA Enemies.png",
+  "frames": [[95,659,16,16],[115,659,16,16]],
+  "bg": ["#749cd4"],
+  "out": "public/assets/anim/kirby.p.idle.png",
+  "fps": 6, "loop": true,
+  "publicPath": "/assets/anim/kirby.p.idle.png"
+}

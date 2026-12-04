@@ -121,8 +121,21 @@ describe('animSets', () => {
     expect(sets.sonic?.k?.idle.frames).toBe(3);
     expect(sets.pacman?.k?.idle.frames).toBe(4);
     expect(sets.kirby?.k?.idle.frames).toBe(3);
+    // S6 gap-slot stand-ins (user-approved): Shadow/Chao, Pauline/Rambi,
+    // the Zelda team (Link, Goron, Impa, Guard, Deku Scrub), fan-made Adeleine.
+    expect(sets.sonic?.n?.idle.frames).toBe(4);
+    expect(sets.sonic?.n?.walk?.frames).toBe(4);
+    expect(sets.sonic?.p?.walk?.frames).toBe(3);
+    expect(sets.donkeykong?.q?.idle?.frames).toBe(4);
+    expect(sets.donkeykong?.n?.walk?.frames).toBe(4);
+    expect(sets.kirby?.b?.idle?.frames).toBe(3);
+    expect(sets.zelda?.k?.idle?.frames).toBe(2);
+    expect(sets.zelda?.k?.walk?.frames).toBe(4);
+    expect(sets.zelda?.r?.idle?.frames).toBe(5);
+    expect(sets.zelda?.b?.idle?.frames).toBe(4);
+    expect(sets.zelda?.n?.idle?.frames).toBe(4);
+    expect(sets.zelda?.p?.idle?.frames).toBe(4);
     // Teams without sliced strips stay unanimated.
-    expect(sets.zelda).toBeUndefined();
     expect(sets.minecraft).toBeUndefined();
   });
 

@@ -1,0 +1,22 @@
+/*
+ * Move animation: one slow glide (1.35 s) that reads as walking.
+ * Loaded AFTER piece-animation.css. WALK_MS in spriteAnimation.ts is the single
+ * source of truth: PieceSprite sets --ps-walk-ms on the slot from it.
+ */
+.ps-slot {
+  transition-property: transform;
+  transition-duration: var(--ps-walk-ms, 1350ms);
+  transition-timing-function: ease-in-out;
+}
+
+/* Footsteps: three small bobs across the glide instead of one big jump.
+   Assumes ps-hop is a single arc that returns to rest (check in the browser). */
+.ps-hop {
+  animation-duration: calc(var(--ps-walk-ms, 1350ms) / 3);
+  animation-iteration-count: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-slot { transition: none; }
+  .ps-hop { animation: none; }
+}

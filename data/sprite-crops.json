@@ -1,357 +1,469 @@
 {
-  "mario": {
-    "k": {
-      "sheet": "SMW Mario.png",
-      "x": 662,
-      "y": 738,
-      "w": 28,
-      "h": 38,
-      "bg": [
-        "#004c4c",
-        "#006464",
-        "#008484",
-        "#00a4a4"
-      ]
-    },
-    "q": {
-      "sheet": "SMW Peach.png",
-      "x": 278,
-      "y": 73,
-      "w": 25,
-      "h": 31,
-      "bg": [
-        "#93bbec",
-        "#1b5999"
-      ]
-    },
-    "b": {
-      "sheet": "SMW Toad.png",
-      "x": 9,
-      "y": 1998,
-      "w": 22,
-      "h": 21,
-      "bg": [
-        "#93bbec",
-        "#c2d6ff"
-      ]
-    },
-    "n": {
-      "sheet": "SMW Yoshi.png",
-      "x": 183,
-      "y": 68,
-      "w": 26,
-      "h": 33,
-      "bg": [
-        "#60d0e0"
-      ]
-    },
-    "p": {
-      "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png",
-      "x": 58,
-      "y": 17,
-      "w": 18,
-      "h": 18,
-      "bg": [
-        "#009e00",
-        "#00c0c0"
-      ]
-    },
-    "r": {
-      "sheet": "SMB3 Enemies 25685.png",
-      "x": 376,
-      "y": 675,
-      "w": 24,
-      "h": 32,
-      "bg": [
-        "#9653a5",
-        "#29587c"
-      ]
-    }
+ "mario": {
+  "k": {
+   "sheet": "SMW Mario.png",
+   "x": 662,
+   "y": 738,
+   "w": 28,
+   "h": 38,
+   "bg": [
+    "#004c4c",
+    "#006464",
+    "#008484",
+    "#00a4a4"
+   ]
   },
-  "zelda": {
-    "q": {
-      "sheet": "ALttP Zelda Maidens.png",
-      "x": 11,
-      "y": 71,
-      "w": 18,
-      "h": 25,
-      "bg": [
-        "#ff00ff"
-      ]
-    }
+  "q": {
+   "sheet": "SMW Peach.png",
+   "x": 278,
+   "y": 73,
+   "w": 25,
+   "h": 31,
+   "bg": [
+    "#93bbec",
+    "#1b5999"
+   ]
   },
-  "kirby": {
-    "k": {
-      "sheet": "KSS Kirby.png",
-      "x": 62,
-      "y": 26,
-      "w": 20,
-      "h": 25,
-      "bg": [
-        "#7c80e0"
-      ],
-      "targetH": 180
-    },
-    "q": {
-      "sheet": "KA Meta Knight.png",
-      "x": 129,
-      "y": 715,
-      "w": 16,
-      "h": 15,
-      "bg": [
-        "#00ffff",
-        "#e75f13"
-      ]
-    },
-    "r": {
-      "sheet": "KA King Dedede.png",
-      "x": 29,
-      "y": 426,
-      "w": 24,
-      "h": 27,
-      "bg": [
-        "#749cd4",
-        "#546e8c"
-      ]
-    },
-    "p": {
-      "sheet": "KA Enemies.png",
-      "x": 95,
-      "y": 659,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#749cd4"
-      ]
-    },
-    "n": {
-      "sheet": "kirbydl2-rick.png",
-      "x": 110,
-      "y": 214,
-      "w": 18,
-      "h": 28,
-      "bg": [
-        "#83d692"
-      ]
-    }
+  "b": {
+   "sheet": "SMW Toad.png",
+   "x": 9,
+   "y": 1998,
+   "w": 22,
+   "h": 21,
+   "bg": [
+    "#93bbec",
+    "#c2d6ff"
+   ]
   },
-  "sonic": {
-    "k": {
-      "sheet": "Sonic 3 54410.png",
-      "x": 22,
-      "y": 252,
-      "w": 38,
-      "h": 48,
-      "bg": [
-        "#25661a",
-        "#0d4807"
-      ]
-    },
-    "r": {
-      "sheet": "SNK Knuckles.png",
-      "x": 33,
-      "y": 292,
-      "w": 36,
-      "h": 36,
-      "bg": [
-        "#008080"
-      ]
-    },
-    "b": {
-      "sheet": "SNK Tails.png",
-      "x": 25,
-      "y": 662,
-      "w": 44,
-      "h": 34,
-      "bg": [
-        "#0d4807",
-        "#25661a",
-        "#22b14c"
-      ]
-    },
-    "q": {
-      "sheet": "sonicorigins-amy.png",
-      "x": 13,
-      "y": 84,
-      "w": 20,
-      "h": 32,
-      "bg": [
-        "#1b5999",
-        "#267bda"
-      ],
-      "flipX": true
-    }
+  "n": {
+   "sheet": "SMW Yoshi.png",
+   "x": 183,
+   "y": 68,
+   "w": 26,
+   "h": 33,
+   "bg": [
+    "#60d0e0"
+   ]
   },
-  "pacman": {
-    "k": {
-      "sheet": "Pac-Man NES.png",
-      "x": 541,
-      "y": 94,
-      "w": 29,
-      "h": 26,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    },
-    "q": {
-      "sheet": "Pac-Man NES.png",
-      "x": 507,
-      "y": 158,
-      "w": 16,
-      "h": 14,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    },
-    "r": {
-      "sheet": "Pac-Man NES.png",
-      "x": 507,
-      "y": 141,
-      "w": 16,
-      "h": 14,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    },
-    "b": {
-      "sheet": "Pac-Man NES.png",
-      "x": 507,
-      "y": 175,
-      "w": 16,
-      "h": 14,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    },
-    "n": {
-      "sheet": "Pac-Man NES.png",
-      "x": 507,
-      "y": 192,
-      "w": 16,
-      "h": 14,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    },
-    "p": {
-      "sheet": "Pac-Man NES.png",
-      "x": 507,
-      "y": 126,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#000000",
-        "#404040"
-      ]
-    }
+  "p": {
+   "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png",
+   "x": 58,
+   "y": 17,
+   "w": 18,
+   "h": 18,
+   "bg": [
+    "#009e00",
+    "#00c0c0"
+   ]
   },
-  "donkeykong": {
-    "k": {
-      "sheet": "DKC GBA Donkey Kong.png",
-      "x": 3,
-      "y": 5,
-      "w": 29,
-      "h": 28,
-      "bg": [
-        "#78e8f8"
-      ]
-    },
-    "b": {
-      "sheet": "DKC GBA Diddy Kong.png",
-      "x": 36,
-      "y": 26,
-      "w": 24,
-      "h": 30,
-      "bg": [
-        "#0f8461"
-      ]
-    },
-    "r": {
-      "sheet": "DKC GBA Cranky Cabin.png",
-      "x": 2,
-      "y": 32,
-      "w": 34,
-      "h": 43,
-      "bg": [
-        "#505868"
-      ]
-    },
-    "p": {
-      "sheet": "DKC GBA Kritter.png",
-      "x": 150,
-      "y": 141,
-      "w": 34,
-      "h": 42,
-      "bg": [
-        "#505868"
-      ]
-    }
-  },
-  "minecraft": {
-    "k": {
-      "sheet": "OGA Steve.png",
-      "x": 24,
-      "y": 0,
-      "w": 16,
-      "h": 64,
-      "bg": [
-        "#ffffff"
-      ]
-    },
-    "q": {
-      "sheet": "minecraft-wiki/alex.png",
-      "x": 0,
-      "y": 0,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#ff00ff"
-      ]
-    },
-    "r": {
-      "sheet": "minecraft-wiki/iron-golem.png",
-      "x": 0,
-      "y": 0,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#ff00ff"
-      ]
-    },
-    "b": {
-      "sheet": "minecraft-wiki/villager.png",
-      "x": 0,
-      "y": 0,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#ff00ff"
-      ]
-    },
-    "n": {
-      "sheet": "minecraft-wiki/horse.png",
-      "x": 0,
-      "y": 0,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#ff00ff"
-      ]
-    },
-    "p": {
-      "sheet": "minecraft-wiki/creeper.png",
-      "x": 0,
-      "y": 0,
-      "w": 16,
-      "h": 16,
-      "bg": [
-        "#ff00ff"
-      ]
-    }
+  "r": {
+   "sheet": "SMB3 Enemies 25685.png",
+   "x": 376,
+   "y": 675,
+   "w": 24,
+   "h": 32,
+   "bg": [
+    "#9653a5",
+    "#29587c"
+   ]
   }
+ },
+ "zelda": {
+  "q": {
+   "sheet": "ALttP Zelda Maidens.png",
+   "x": 11,
+   "y": 71,
+   "w": 18,
+   "h": 25,
+   "bg": [
+    "#ff00ff"
+   ]
+  },
+  "k": {
+   "sheet": "ALttP Link.png",
+   "x": 0,
+   "y": 1,
+   "w": 18,
+   "h": 28,
+   "bg": [
+    "#008080"
+   ]
+  },
+  "b": {
+   "sheet": "CoH Impa.png",
+   "x": 0,
+   "y": 18,
+   "w": 23,
+   "h": 34,
+   "bg": [
+    "#1b5999",
+    "#93bbec"
+   ],
+   "tol": 24
+  },
+  "r": {
+   "sheet": "CoH Misc NPCs.png",
+   "x": 321,
+   "y": 1002,
+   "w": 66,
+   "h": 56,
+   "bg": [
+    "#1b5999",
+    "#93bbec"
+   ],
+   "tol": 30
+  },
+  "n": {
+   "sheet": "CoH Misc NPCs.png",
+   "x": 573,
+   "y": 1273,
+   "w": 28,
+   "h": 32,
+   "bg": [
+    "#1b5999",
+    "#93bbec"
+   ],
+   "tol": 20
+  },
+  "p": {
+   "sheet": "CoH Misc NPCs.png",
+   "x": 1,
+   "y": 1448,
+   "w": 24,
+   "h": 36,
+   "bg": [
+    "#1b5999",
+    "#93bbec"
+   ],
+   "tol": 20
+  }
+ },
+ "kirby": {
+  "k": {
+   "sheet": "KSS Kirby.png",
+   "x": 62,
+   "y": 26,
+   "w": 20,
+   "h": 25,
+   "bg": [
+    "#7c80e0"
+   ],
+   "targetH": 180
+  },
+  "q": {
+   "sheet": "KA Meta Knight.png",
+   "x": 129,
+   "y": 715,
+   "w": 16,
+   "h": 15,
+   "bg": [
+    "#00ffff",
+    "#e75f13"
+   ]
+  },
+  "r": {
+   "sheet": "KA King Dedede.png",
+   "x": 29,
+   "y": 426,
+   "w": 24,
+   "h": 27,
+   "bg": [
+    "#749cd4",
+    "#546e8c"
+   ]
+  },
+  "p": {
+   "sheet": "KA Enemies.png",
+   "x": 95,
+   "y": 659,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#749cd4"
+   ]
+  },
+  "n": {
+   "sheet": "kirbydl2-rick.png",
+   "x": 110,
+   "y": 214,
+   "w": 18,
+   "h": 28,
+   "bg": [
+    "#83d692"
+   ]
+  },
+  "b": {
+   "sheet": "Adeleine KA-style.png",
+   "x": 1,
+   "y": 1,
+   "w": 16,
+   "h": 24,
+   "bg": [
+    "#008080"
+   ]
+  }
+ },
+ "sonic": {
+  "k": {
+   "sheet": "Sonic 3 54410.png",
+   "x": 22,
+   "y": 252,
+   "w": 38,
+   "h": 48,
+   "bg": [
+    "#25661a",
+    "#0d4807"
+   ]
+  },
+  "r": {
+   "sheet": "SNK Knuckles.png",
+   "x": 33,
+   "y": 292,
+   "w": 36,
+   "h": 36,
+   "bg": [
+    "#008080"
+   ]
+  },
+  "b": {
+   "sheet": "SNK Tails.png",
+   "x": 25,
+   "y": 662,
+   "w": 44,
+   "h": 34,
+   "bg": [
+    "#0d4807",
+    "#25661a",
+    "#22b14c"
+   ]
+  },
+  "q": {
+   "sheet": "sonicorigins-amy.png",
+   "x": 13,
+   "y": 84,
+   "w": 20,
+   "h": 32,
+   "bg": [
+    "#1b5999",
+    "#267bda"
+   ],
+   "flipX": true
+  },
+  "n": {
+   "sheet": "Sonic Battle Shadow.png",
+   "x": 7,
+   "y": 6,
+   "w": 36,
+   "h": 44,
+   "bg": [
+    "#007070"
+   ],
+   "flipX": true
+  },
+  "p": {
+   "sheet": "Sonic Advance 2 Chao.png",
+   "x": 1,
+   "y": 49,
+   "w": 22,
+   "h": 26,
+   "bg": [
+    "#ffffff"
+   ],
+   "flipX": true
+  }
+ },
+ "pacman": {
+  "k": {
+   "sheet": "Pac-Man NES.png",
+   "x": 541,
+   "y": 94,
+   "w": 29,
+   "h": 26,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  },
+  "q": {
+   "sheet": "Pac-Man NES.png",
+   "x": 507,
+   "y": 158,
+   "w": 16,
+   "h": 14,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  },
+  "r": {
+   "sheet": "Pac-Man NES.png",
+   "x": 507,
+   "y": 141,
+   "w": 16,
+   "h": 14,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  },
+  "b": {
+   "sheet": "Pac-Man NES.png",
+   "x": 507,
+   "y": 175,
+   "w": 16,
+   "h": 14,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  },
+  "n": {
+   "sheet": "Pac-Man NES.png",
+   "x": 507,
+   "y": 192,
+   "w": 16,
+   "h": 14,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  },
+  "p": {
+   "sheet": "Pac-Man NES.png",
+   "x": 507,
+   "y": 126,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#000000",
+    "#404040"
+   ]
+  }
+ },
+ "donkeykong": {
+  "k": {
+   "sheet": "DKC GBA Donkey Kong.png",
+   "x": 3,
+   "y": 5,
+   "w": 29,
+   "h": 28,
+   "bg": [
+    "#78e8f8"
+   ]
+  },
+  "b": {
+   "sheet": "DKC GBA Diddy Kong.png",
+   "x": 36,
+   "y": 26,
+   "w": 24,
+   "h": 30,
+   "bg": [
+    "#0f8461"
+   ]
+  },
+  "r": {
+   "sheet": "DKC GBA Cranky Cabin.png",
+   "x": 2,
+   "y": 32,
+   "w": 34,
+   "h": 43,
+   "bg": [
+    "#505868"
+   ]
+  },
+  "p": {
+   "sheet": "DKC GBA Kritter.png",
+   "x": 150,
+   "y": 141,
+   "w": 34,
+   "h": 42,
+   "bg": [
+    "#505868"
+   ]
+  },
+  "q": {
+   "sheet": "MvsDK Miniland Pauline.png",
+   "x": 3,
+   "y": 35,
+   "w": 64,
+   "h": 45,
+   "bg": [
+    "#6e0000"
+   ],
+   "flipX": true
+  },
+  "n": {
+   "sheet": "DKC Rambi.png",
+   "x": 9,
+   "y": 4,
+   "w": 60,
+   "h": 52,
+   "bg": [
+    "#ff00ff"
+   ],
+   "flipX": true
+  }
+ },
+ "minecraft": {
+  "k": {
+   "sheet": "OGA Steve.png",
+   "x": 24,
+   "y": 0,
+   "w": 16,
+   "h": 64,
+   "bg": [
+    "#ffffff"
+   ]
+  },
+  "q": {
+   "sheet": "minecraft-wiki/alex.png",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#ff00ff"
+   ]
+  },
+  "r": {
+   "sheet": "minecraft-wiki/iron-golem.png",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#ff00ff"
+   ]
+  },
+  "b": {
+   "sheet": "minecraft-wiki/villager.png",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#ff00ff"
+   ]
+  },
+  "n": {
+   "sheet": "minecraft-wiki/horse.png",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#ff00ff"
+   ]
+  },
+  "p": {
+   "sheet": "minecraft-wiki/creeper.png",
+   "x": 0,
+   "y": 0,
+   "w": 16,
+   "h": 16,
+   "bg": [
+    "#ff00ff"
+   ]
+  }
+ }
 }

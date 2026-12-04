@@ -1,0 +1,6 @@
+{
+  "_note": "Candidates for mario/k. Add ONE of these under mario.k in data/sprite-crops.json. Sheets live in assets/ (same names as the handoff sheets/ folder).",
+  "A_smw_super_victory": { "sheet": "SMW Mario.png", "x": 662, "y": 738, "w": 28, "h": 38, "bg": ["#004c4c","#006464","#008484","#00a4a4"] },
+  "B_smw_small_victory": { "sheet": "SMW Mario.png", "x": 662, "y": 138, "w": 28, "h": 30, "bg": ["#004c4c","#006464","#008484","#00a4a4"] },
+  "C_smm_front_smile":   { "sheet": "SMM Mario.png", "x": 36,  "y": 66,  "w": 30, "h": 36, "bg": ["#93bbec","#3261a8"] }
+}

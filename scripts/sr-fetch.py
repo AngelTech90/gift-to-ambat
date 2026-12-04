@@ -71,15 +71,20 @@ def main() -> int:
                     results.append({"url": url, "ok": True, "links": uniq[:60]})
                     continue
 
-                # Find the full-size sheet image.
-                img_url = page.evaluate(
-                    """() => {
-                        const cands = [...document.querySelectorAll('img')]
-                            .map(i => i.src)
-                            .filter(s => /\\/media\\/(assets|sheets)\\/.*\\.(png|gif)(\\?|$)/.test(s));
-                        return cands[0] || null;
-                    }"""
-                )
+                # Find the full-size sheet image. Images lazy-load: poll briefly.
+                img_url = None
+                for _ in range(10):
+                    img_url = page.evaluate(
+                        """() => {
+                            const cands = [...document.querySelectorAll('img')]
+                                .map(i => i.src)
+                                .filter(s => /\\/media\\/(assets|sheets)\\/.*\\.(png|gif)(\\?|$)/.test(s));
+                            return cands[0] || null;
+                        }"""
+                    )
+                    if img_url:
+                        break
+                    page.wait_for_timeout(800)
                 if not img_url:
                     results.append({"url": url, "ok": False, "error": "no sheet image"})
                     continue

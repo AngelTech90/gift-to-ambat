@@ -1,0 +1,8 @@
+{
+  "file": "/assets/anim/sonic.p.walk.png",
+  "frames": 3,
+  "frameW": 256,
+  "frameH": 256,
+  "fps": 7,
+  "loop": true
+}

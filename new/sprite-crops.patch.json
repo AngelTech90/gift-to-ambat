@@ -1,0 +1,7 @@
+{
+  "_note": "Merge into data/sprite-crops.json. kirby.p = Waddle Dee (user picked option A). kirby.k adds the per-slot targetH override (needs import-sprites.ts.diff). Crops measured on KA Enemies.png: cells are 16x16 on #749cd4.",
+  "kirby": {
+    "k": { "sheet": "KSS Kirby.png", "x": 62, "y": 26, "w": 20, "h": 25, "bg": ["#7c80e0"], "targetH": 180 },
+    "p": { "sheet": "KA Enemies.png", "x": 95, "y": 659, "w": 16, "h": 16, "bg": ["#749cd4"] }
+  }
+}

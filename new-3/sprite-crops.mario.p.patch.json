@@ -1,0 +1,6 @@
+{
+  "_note": "Replace mario.p in data/sprite-crops.json with this entry (front-facing Goomba, frame 3 of the top row; feet intact). Then copy mario.p.idle.png/.json into public/assets/anim/ and run bun run assets.",
+  "mario": {
+    "p": { "sheet": "SNES - Super Mario World - Enemies & Bosses - Goomba & Bob-Omb.png", "x": 58, "y": 17, "w": 18, "h": 18, "bg": ["#009e00", "#00c0c0"] }
+  }
+}

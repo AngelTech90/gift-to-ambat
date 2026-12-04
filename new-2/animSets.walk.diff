@@ -1,0 +1,14 @@
+--- src/client/animSets.ts	2026-12-04 16:23:36.000000000 +0000
++++ /tmp/w/AS.ts	2026-12-04 16:38:07.224431786 +0000
+@@ -98,7 +98,10 @@
+   const { sets } = loadAnimSets(STRIPS);
+   for (const pieces of Object.values(sets)) {
+     for (const set of Object.values(pieces ?? {})) {
+-      if (set) set.idle.file = bust(set.idle.file);
++      if (!set) continue;
++      for (const strip of [set.idle, set.walk, set.attack, set.hurt, set.death]) {
++        if (strip) strip.file = bust(strip.file);
++      }
+     }
+   }
+   return sets;

@@ -1,0 +1,8 @@
+{
+  "file": "/assets/anim/kirby.b.idle.png",
+  "frames": 3,
+  "frameW": 256,
+  "frameH": 256,
+  "fps": 3,
+  "loop": true
+}

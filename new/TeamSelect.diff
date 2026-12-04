@@ -1,0 +1,28 @@
+--- src/client/screens/TeamSelect.tsx	2026-12-04 16:23:36.000000000 +0000
++++ /tmp/new/TeamSelect.tsx	2026-12-04 16:27:06.814887957 +0000
+@@ -5,6 +5,7 @@
+ import { usePlayer } from '../player/PlayerProvider.tsx';
+ import { useSettings } from '../SettingsContext.tsx';
+ import { TEAMS } from '../teams.ts';
++import { TeamKingIcon } from './TeamKingIcon.tsx';
+ import styles from './TeamSelect.module.css';
+ 
+ interface TeamSelectProps {
+@@ -91,7 +92,7 @@
+                 style={{ '--card-color': def.themeColor } as React.CSSProperties}
+                 onClick={() => pickWhite(id)}
+               >
+-                <img src={`/assets/sprites/${id}/k.svg`} alt={def.name} className={styles.teamImg} draggable={false} />
++                <TeamKingIcon team={id} alt={def.name} className={styles.teamImg} reducedMotion={settings.reducedMotion === 'on'} />
+                 <span className={styles.teamName}>{def.name}</span>
+               </button>
+             );
+@@ -112,7 +113,7 @@
+                 style={{ '--card-color': def.themeColor } as React.CSSProperties}
+                 onClick={() => pickBlack(id)}
+               >
+-                <img src={`/assets/sprites/${id}/k.svg`} alt={def.name} className={styles.teamImg} draggable={false} />
++                <TeamKingIcon team={id} alt={def.name} className={styles.teamImg} reducedMotion={settings.reducedMotion === 'on'} />
+                 <span className={styles.teamName}>{def.name}</span>
+               </button>
+             );
