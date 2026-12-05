@@ -10,3 +10,6 @@ turbo.lock.render-bundle.js
 .render-build
 dist
 data/*.db
+new-4/
+new-5/
+nintendo-chess-repo.zip

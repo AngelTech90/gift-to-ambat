@@ -18,6 +18,7 @@ import { SettingsProvider } from './SettingsContext.tsx';
 
 type Route =
   | { screen: 'lobby' }
+  | { screen: 'auth' }
   | { screen: 'teams'; mode: MatchMode; challengeId: string | null }
   | { screen: 'play'; matchId: MatchId }
   | { screen: 'history' }
@@ -31,6 +32,9 @@ function parseHash(hash: string): Route {
   const [pathPart, queryPart] = clean.split('?');
   const params = new URLSearchParams(queryPart ?? '');
 
+  if (pathPart === '/auth') {
+    return { screen: 'auth' };
+  }
   if (pathPart === '/teams') {
     const challengeId = params.get('challenge');
     if (challengeId) {
@@ -66,6 +70,7 @@ function Screens({ route, navigate }: { route: Route; navigate: (hash: string) =
   return (
     <>
       {route.screen === 'lobby' && <Lobby onNavigate={navigate} />}
+      {route.screen === 'auth' && <Lobby onNavigate={navigate} />}
       {route.screen === 'teams' && (
         <TeamSelect mode={route.mode} challengeId={route.challengeId} onNavigate={navigate} />
       )}
@@ -79,6 +84,8 @@ function Screens({ route, navigate }: { route: Route; navigate: (hash: string) =
   );
 }
 
+const AUTH_REQUIRED = new Set<Route['screen']>(['duels', 'friends', 'chat', 'inbox']);
+
 function Gate({ route, navigate }: { route: Route; navigate: (hash: string) => void }) {
   const { auth, refreshMe } = useIdentity();
 
@@ -89,14 +96,18 @@ function Gate({ route, navigate }: { route: Route; navigate: (hash: string) => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!auth) {
-    return <AuthScreen />;
+  const needsAuth = route.screen === 'auth' || AUTH_REQUIRED.has(route.screen);
+  if (!auth && needsAuth) {
+    return <AuthScreen onBack={() => navigate('#/')} />;
   }
-  return (
-    <LiveProvider>
-      <Screens route={route} navigate={navigate} />
-    </LiveProvider>
-  );
+  if (auth) {
+    return (
+      <LiveProvider>
+        <Screens route={route} navigate={navigate} />
+      </LiveProvider>
+    );
+  }
+  return <Screens route={route} navigate={navigate} />;
 }
 
 export function App() {

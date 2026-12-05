@@ -3,7 +3,7 @@ import { useIdentity } from '../live/IdentityContext.tsx';
 import styles from './AuthScreen.module.css';
 
 /** Login / register gate shown until a session exists on this device. */
-export function AuthScreen() {
+export function AuthScreen({ onBack }: { onBack?: () => void }) {
   const { login, register } = useIdentity();
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
@@ -48,6 +48,11 @@ export function AuthScreen() {
       <div className={styles.card}>
         <h1 className={styles.title}>Nintendo Chess</h1>
         <p className={styles.subtitle}>Duel your friends online</p>
+        {onBack && (
+          <button type="button" className={styles.tab} onClick={onBack} style={{ marginBottom: '0.75rem', alignSelf: 'flex-start' }}>
+            ← Back
+          </button>
+        )}
 
         <div className={styles.tabs} role="tablist" aria-label="Sign in or create account">
           <button

@@ -7,6 +7,7 @@ import { TEAMS } from '../teams.ts';
 import type { SpriteManifest } from '../sprites.ts';
 import { useSettings } from '../SettingsContext.tsx';
 import { useLiveEvent } from '../live/LiveProvider.tsx';
+import { useIdentity } from '../live/IdentityContext.tsx';
 import styles from './Lobby.module.css';
 
 interface LobbyProps {
@@ -54,12 +55,18 @@ function ParadeSprite({
 
 export function Lobby({ onNavigate }: LobbyProps) {
   const { isReducedMotion } = useSettings();
+  const { auth, logout } = useIdentity();
   const [activeDuels, setActiveDuels] = useState<MatchSummaryDTO[]>([]);
   const [unreadInbox, setUnreadInbox] = useState(0);
   const [anim] = useState<AnimSets>(() => builtinAnimSets());
   const [manifest, setManifest] = useState<SpriteManifest | null>(null);
 
   const refreshBadges = useCallback(async () => {
+    if (!auth) {
+      setActiveDuels([]);
+      setUnreadInbox(0);
+      return;
+    }
     const [activeRes, inboxRes] = await Promise.all([
       api.listMatches(20, { status: 'active', mine: true }),
       api.getInbox(),
@@ -70,7 +77,8 @@ export function Lobby({ onNavigate }: LobbyProps) {
       setActiveDuels([]);
     }
     if (inboxRes.ok) setUnreadInbox(inboxRes.value.unreadCount);
-  }, []);
+    else if (inboxRes.error.code === 'unauthorized') setUnreadInbox(0);
+  }, [auth]);
 
   useEffect(() => {
     void refreshBadges();
@@ -167,6 +175,20 @@ export function Lobby({ onNavigate }: LobbyProps) {
       </div>
 
       <p className={styles.footerTag}>7 teams · 42 hand-placed sprites</p>
+      <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', fontSize: '0.85rem', opacity: 0.9 }}>
+        {auth ? (
+          <>
+            <span>Signed in as <strong>{auth.player.name}</strong></span>
+            <button type="button" className={styles.secondaryBtn} style={{ padding: '0.35rem 0.75rem', width: 'auto' }} onClick={() => void logout()}>
+              Sign out
+            </button>
+          </>
+        ) : (
+          <button type="button" className={styles.secondaryBtn} style={{ padding: '0.35rem 0.75rem', width: 'auto' }} onClick={() => onNavigate('#/auth')}>
+            Sign in for online play
+          </button>
+        )}
+      </div>
     </main>
   );
 }
